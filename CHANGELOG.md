@@ -6,19 +6,31 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-30
+
+Additive `capability-manifest` release: the `intent_source` capability class.
+`interface_manifest.json` is `sha256:476e5560…`; the schema changed, so the
+contract hash changes and consumers must re-pin. No IDL or message change.
+
 ### Changed
 
 - Added `intent_source` to the `safety.class` enum in
   `schemas/capability-manifest.v1.schema.json`, implementing
-  `docs/proposals/capability-intent-source.md`. This is a minor schema change:
-  the contract hash changes and consumers must re-pin after the `v0.3.0` tag.
-  No IDL or message change. The class grants no motion authority; the system
-  lease, deadman, limits and stop latch still decide. This draft does not close
-  teleop M2: a `TeleopCommand` v0.2 message and a real input/lease adapter are
-  still required.
+  `docs/proposals/capability-intent-source.md`. The class grants no motion
+  authority; the system lease, deadman, limits and stop latch still decide.
+  This does not close teleop M2: a `TeleopCommand` v0.2 message and a real
+  input/lease adapter are still required.
 
 ### Added
 
+- **Accepted** `docs/proposals/offline-artifact-contract-v1.md` for the offline
+  artifact contract only (contract 1.0.0; PR #20 review approval, merge
+  `a142641`). No IDL/schema/runtime change.
+- Proposal `docs/proposals/offline-artifact-contract-v1.md`: cross-repository
+  semantics for device snapshots, scenario requirements, cell composition,
+  capability-match results, hash rules and units. Status Proposed; vocabulary
+  remains `local_draft`. Golden vectors and their test are included. No IDL,
+  schema relocation or contract-hash change.
 - `scripts/humble_ci.sh`: local Humble build and contract-check wrapper in the
   `armpi-humble-moveit` image, mirroring the `m2-contract` CI job with a
   disposable workspace copy.
@@ -28,6 +40,29 @@ All notable changes to this project are documented here. Format based on
 - Proposal `docs/proposals/piper-x-robot-profile.md`: PiPER X profile and
   joint-limit contract for a simulation-only arm. No schema or contract-hash
   change.
+
+## [0.3.0] — 2026-11-28
+
+Additive multi-chain and gripper-unit contract release for the fixed-cell
+pivot. `interface_manifest.json` is `sha256:8bc92d18…`; the VERSION bump is
+required because the IDL and schemas changed.
+
+### Added
+
+- `robot-profile.v2.schema.json`: bus-agnostic n-DoF profiles with per-chain
+  workspace/tip, `kind` (`bus_servo` / `can_arm`), an optional base chain and a
+  typed gripper.
+- `MotionCommand.chain_id`, `TeleopCommand.chain_id` and `ControlLease.chain_id`
+  (empty = default chain) so one arm of a dual-arm cell can be addressed and
+  leased independently.
+- `RobotState.chain_ids` parallel to `joint_names`.
+- `GripperCommand.unit` (`rad` / `m`, empty = profile) with profile-driven
+  bounds; the 2.22 rad upper bound is removed from the contract.
+
+### Changed
+
+- `robot-profile.v2` makes `chains[].workspace` optional so an unmeasured cell
+  fails closed instead of inventing bounds.
 
 ## [0.2.0] — 2026-11-27
 
