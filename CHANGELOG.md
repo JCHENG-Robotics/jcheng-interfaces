@@ -6,6 +6,21 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-30
+
+Additive `capability-manifest` release: the `intent_source` capability class.
+`interface_manifest.json` is `sha256:476e5560…`; the schema changed, so the
+contract hash changes and consumers must re-pin. No IDL or message change.
+
+### Changed
+
+- Added `intent_source` to the `safety.class` enum in
+  `schemas/capability-manifest.v1.schema.json`, implementing
+  `docs/proposals/capability-intent-source.md`. The class grants no motion
+  authority; the system lease, deadman, limits and stop latch still decide.
+  This does not close teleop M2: a `TeleopCommand` v0.2 message and a real
+  input/lease adapter are still required.
+
 ### Added
 
 - **Accepted** `docs/proposals/offline-artifact-contract-v1.md` for the offline
