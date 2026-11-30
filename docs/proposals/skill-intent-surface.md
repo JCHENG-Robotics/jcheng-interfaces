@@ -18,8 +18,9 @@ no admitted message or topic for it:
 - `TeleopCommand` is the reserved **high-rate teleoperator** stream
   (`/jcheng/intent/teleop`); velocity mode, operator input, a lease of its own.
 - `RobotState`/`SafetyState` are observation topics, not intent.
-- The `intent_source` capability class exists since v0.3.0, but it names only
-  the teleop stream as an example; it does not define a policy intent.
+- The `intent_source` capability class is on `main` for the unreleased 0.4.0
+  (PR #17), but it is **not** in the pinned v0.3.0 tag; it also names only the
+  teleop stream as an example and defines no policy intent.
 
 Without a contract, the learning node would either publish an unadmitted
 stream or claim `motion_source`, both of which the taxonomy forbids.
@@ -31,8 +32,9 @@ Add one message and reserve one topic:
 - `jcheng_interfaces/msg/SkillIntent.msg` — a bounded policy proposal, **not**
   motion authority and **not** a trajectory command;
 - `/jcheng/intent/skill` on domain 42, best-effort, depth 1, volatile;
-- no change to `MotionCommand`, `TeleopCommand`, `ExecuteMotion` or the
-  `capability-manifest.v1` schema (the `intent_source` class already exists).
+- no change to `MotionCommand`, `TeleopCommand`, `ExecuteMotion`, and no
+  further `capability-manifest.v1` schema change beyond the `intent_source`
+  enum already merged on `main` for the unreleased 0.4.0.
 
 The system-side consumer (`SkillIntake`) and the perception-side observation
 relay are out of scope here but are prerequisites for a live node; §7 and §8
@@ -196,8 +198,12 @@ learning repository.
   requires a new tag, `interface_manifest.json` regeneration and matching
   `configs/contract.yaml` + `locks/ecosystem.lock.yaml` updates in consumers.
   The current tag and hash are not mutated.
-- `capability-manifest.v1` already allows `intent_source` (v0.3.0), so no schema
-  change is requested. A manifest with this class declares
+- Release coordination: `intent_source` is already on `main` for the unreleased
+  0.4.0 (PR #17), so the tag that carries `SkillIntent` should include #17 and
+  release as 0.4.0 (or later). `jcheng-learning` currently pins v0.3.0; it must
+  move to `>=0.4,<0.5` in the same change that enables its manifest. The pinned
+  v0.3.0 tag and hash stay valid for every existing consumer.
+- With the 0.4.0 schema, a manifest with `intent_source` declares
   `runtime.ros_domains: [42]`, `publishes: ["/jcheng/intent/skill"]`,
   `requires_lease: true`, `max_rate_hz` within the intake bound and
   `deadman_ms: 500`.
@@ -241,7 +247,9 @@ Until this proposal is accepted and tagged:
 ## 12. Acceptance criteria
 
 - Interface owner approves the message and the reserved topic.
-- A new tag with a regenerated manifest and updated consumer locks.
+- A new tag (0.4.0 or later) that includes PR #17 (`intent_source`), a
+  regenerated manifest and updated consumer locks; `jcheng-learning` moves
+  from the v0.3.0 pin in the same change that enables its manifest.
 - `jcheng-system` mock intake tests: no lease, stale intent, hash mismatch,
   seq rollback, limit clamp, deadman and stop-latch behavior.
 - The learning node is tested with a mock publisher/subscriber; the real
