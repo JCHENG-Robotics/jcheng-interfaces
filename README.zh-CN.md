@@ -4,9 +4,10 @@
 
 JCHENG Robotics 的统一接口契约仓库。
 
-> 状态：**实验性** — v0.2.0（2026-11-27）。契约审计已签字；契约测试通过；
-> 签名标签 `v0.2.0` 已通过 GitHub 验证；新增停止确认的 additive 字段。
-> 不包含节点、硬件访问或厂商依赖。
+> 状态：**实验性** — v0.4.0（2026-11-30）。契约审计已签字；契约测试通过 CI；
+> 签名标签 `v0.2.0` 已通过 GitHub 验证；v0.3.0（附注标签，2026-11-28）
+> 增加多链契约与 robot-profile v2；v0.4.0 增加 `intent_source` 能力类，
+> 尚未打标签。不包含节点、硬件访问或厂商依赖。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
 ## 1. 职责
@@ -39,7 +40,7 @@ JCHENG Robotics 的统一接口契约仓库。
 - [版本策略](docs/VERSIONING.md)
 - [兼容性矩阵](docs/COMPATIBILITY.md)
 
-## 3. v0.2 目录
+## 3. v0.4 目录
 
 ```text
 ros2_ws/src/jcheng_interfaces/    # 14 msg / 10 srv / 1 action
@@ -50,10 +51,21 @@ tools/                            # manifest / schema / 硬件原语检查
 interface_manifest.json           # 逐文件哈希 + 契约哈希
 ```
 
-v0.2 是 additive schema 发布：`StopResponse` 增加 `confirmation`
+v0.2 是 additive 停止确认发布：`StopResponse` 增加 `confirmation`
 （`request_accepted` / `backend_confirmed`）、`physical_stop=unverified` 和
-可选的 `requested_at`。IDL、ROS 消息集和 WebSocket 协议不变；由于 OpenAPI
-纳入契约哈希，哈希会变化。完整测试本地通过；TypeScript 绑定仍按 M2.3 计划。
+可选的 `requested_at`。v0.3.0 增加 `robot-profile.v2`（与总线无关的 n-DoF
+配置，含逐链 workspace/tip、`kind` 与带类型的夹爪）、`MotionCommand`、
+`TeleopCommand`、`ControlLease` 上的 `chain_id`（空 = 默认链）、
+`RobotState.chain_ids`，以及由 profile 驱动的 `GripperCommand.unit`，
+移除固定的 2.22 rad 上限。v0.4.0 只修改
+`schemas/capability-manifest.v1.schema.json`：`intent_source` 加入
+`safety.class` 枚举，不授予运动权限；系统租约、deadman、限位与停止锁存
+仍然决定控制。
+
+IDL 与 ROS 消息集自 v0.1 起未变（14 msg / 10 srv / 1 action）。当前契约哈希为
+`sha256:476e5560…`；v0.3.0 因 IDL 与 schema 变化而改变哈希，v0.4.0 因
+capability-manifest schema 纳入哈希而再次变化。钉在旧哈希的消费者必须重新钉住。
+TypeScript 绑定仍按 M2.3 计划。
 
 ## 4. 依赖
 
@@ -93,9 +105,10 @@ ros2 interface show jcheng_interfaces/msg/MotionCommand
 
 | 结论 | 状态 | 证据 |
 |---|---|---|
-| IDL/Schema/OpenAPI/错误码 parity | 已验证（L0–L1） | 15 项契约测试；`contract-ci` |
+| IDL/Schema/OpenAPI/错误码 parity | 已验证（L0–L1） | 26 项契约测试；`contract-ci` |
 | 契约哈希与清单一致 | 已验证（L0） | `interface_manifest.json`；`generate_manifest.py --check` |
 | 无硬件原语/无运行时节点 | 已验证（L0） | `check_no_hardware.py`；仓库门禁 |
+| robot-profile v2 与离线产物契约 | 已验证（L0） | `tests/test_schemas.py`、`tests/test_offline_artifact_contract.py` |
 | TypeScript 绑定 | 未提供 | 计划在 M2.3 |
 
 完整报告：[ACCEPTANCE.md](ACCEPTANCE.md)。
