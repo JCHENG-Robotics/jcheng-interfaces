@@ -207,6 +207,36 @@
         "verification": {"enum": ["bus", "timed", "open_loop"]}
       }
     },
+    "SkillIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["header", "seq", "intent_id", "idempotency_key", "source", "contract", "model_id", "model_sha256", "profile_id", "profile_version", "profile_hash", "observation_stamp", "observation_age_max_ms", "joint_names", "steps", "positions", "gripper_positions", "gripper_unit", "step_interval_s", "max_velocity_rad_s", "duration_s", "require_measured_state"],
+      "properties": {
+        "header": {"$ref": "#/$defs/Header"},
+        "seq": {"type": "integer", "minimum": 0},
+        "intent_id": {"type": "string", "minLength": 1},
+        "idempotency_key": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "contract": {"$ref": "#/$defs/ContractVersion"},
+        "model_id": {"type": "string", "minLength": 1},
+        "model_sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "profile_id": {"type": "string", "minLength": 1},
+        "profile_version": {"type": "string", "minLength": 1},
+        "profile_hash": {"type": "string", "minLength": 1},
+        "observation_stamp": {"type": "string", "format": "date-time"},
+        "observation_age_max_ms": {"type": "integer", "minimum": 1},
+        "chain_id": {"type": "string"},
+        "joint_names": {"type": "array", "items": {"type": "string"}},
+        "steps": {"type": "integer", "minimum": 1},
+        "positions": {"type": "array", "items": {"type": "number"}},
+        "gripper_positions": {"type": "array", "items": {"type": "number"}},
+        "gripper_unit": {"enum": ["m", "rad"]},
+        "step_interval_s": {"type": "number", "exclusiveMinimum": 0},
+        "max_velocity_rad_s": {"type": "number", "exclusiveMinimum": 0},
+        "duration_s": {"type": "number", "exclusiveMinimum": 0},
+        "require_measured_state": {"type": "boolean"}
+      }
+    },
     "TeleopCommand": {
       "type": "object",
       "additionalProperties": false,

@@ -23,7 +23,7 @@ def test_messages_schema_defs(root: Path) -> None:
         "ContractVersion", "CapabilityManifest", "SafetyState", "ControlLease",
         "MotionCommand", "MotionFeedback", "MotionResult", "RobotState",
         "JointTrajectory", "JointTrajectoryPoint", "BasePulse", "GripperCommand",
-        "TeleopCommand", "ValidationReport",
+        "TeleopCommand", "ValidationReport", "SkillIntent",
     }
     assert set(schema["$defs"]) == expected | {"Header"}
 
