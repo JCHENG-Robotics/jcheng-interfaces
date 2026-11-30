@@ -6,6 +6,22 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-11-30
+
+Additive IDL release: the `SkillIntent` capability-plane message for policy
+proposals (proposal merged in `d3a50e1`, PR #25). `interface_manifest.json` is
+`sha256:d2185f40…`; the contract hash changes and consumers must re-pin. No
+`v0.5.0` tag exists yet, so `v0.3.0` remains the last tagged release. This
+release enables no consumer: the system `SkillIntake`, the domain-42 state and
+camera relays, and the learning node are separate prerequisites.
+
+### Added
+
+- `jcheng_interfaces/msg/SkillIntent.msg`: a bounded 50-step absolute-joint
+  proposal with per-step gripper positions, model/profile hashes, observation
+  provenance, `seq` and deadman fields. It carries no lease and is not motion
+  authority; the system lease, deadman, limits and stop latch still decide.
+
 ## [0.4.0] — 2026-11-30
 
 Additive `capability-manifest` release: the `intent_source` capability class.

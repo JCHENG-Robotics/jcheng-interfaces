@@ -24,6 +24,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/JointTrajectoryPoint.msg"
   "msg/BasePulse.msg"
   "msg/GripperCommand.msg"
+  "msg/SkillIntent.msg"
   "msg/TeleopCommand.msg"
   "msg/ValidationReport.msg"
   "srv/AcquireLease.srv"
