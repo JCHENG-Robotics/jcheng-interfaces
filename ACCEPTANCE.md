@@ -1,7 +1,8 @@
 # Acceptance report — jcheng-interfaces
 
-> Status: **pass** as of 2026-11-30 for the L0/L1 contract gates at v0.4.0
-> (untagged); the last tagged release is `v0.3.0` (annotated, 2026-11-28).
+> Status: **pass** as of 2026-11-30 for the L0/L1 contract gates at v0.5.0
+> (annotated tag `v0.5.0` → `ffc2272`). The last GitHub-verified tag remains
+> `v0.2.0`; `v0.4.0` was superseded before tagging.
 > Operator: JerichoCheng. Reviewer: JerichoSwaine (audit and PR approval).
 > Scope: contract package, schemas, Python bindings, manifest and CI.
 > No runtime node, hardware access or motion command is involved.
@@ -10,11 +11,12 @@
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | `contract-ci`; local run 2026-11-30 |
-| Manifest freshness | `python3 tools/generate_manifest.py --check` | L0 | pass | `interface_manifest.json` (`sha256:476e5560…`) |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass (26 IDL files) | `contract-ci`; local run 2026-11-30 |
+| Manifest freshness | `python3 tools/generate_manifest.py --check` | L0 | pass | `interface_manifest.json` (`sha256:d2185f40…`) |
 | Schema validation | `python3 tools/check_schemas.py` | L0 | pass (8 schemas, 52 error codes) | `schemas/` |
 | No hardware primitives | `python3 tools/check_no_hardware.py` | L0 | pass | `tools/check_no_hardware.py` |
 | Contract tests | `python3 -m pytest -q` | L1 | pass (26 tests) | `tests/`; local run 2026-11-30 |
+| VERSION / package.xml agreement | `scripts/check_repo_gate.sh` | L0 | pass (0.5.0) | `VERSION`; `ros2_ws/src/jcheng_interfaces/package.xml` |
 | ROS interface build | `colcon build --packages-select jcheng_interfaces` | L0 | pass | `contract-ci` (Humble) |
 | Interface smoke | `ros2 interface show jcheng_interfaces/msg/MotionCommand` | L0 | pass | `contract-ci` |
 | Organization contract-check | `reusable-contract-check.yml@v1` | L0–L1 | pass | `contract-ci` (`org-contract-check`) |
@@ -24,13 +26,15 @@
 
 | Claim | Level | Evidence |
 |---|---|---|
-| 14 msg / 10 srv / 1 action are defined and build | L0 | `ros2_ws/src/jcheng_interfaces/`; `interface_manifest.json` |
+| 15 msg / 10 srv / 1 action are defined and build | L0 | `ros2_ws/src/jcheng_interfaces/`; `interface_manifest.json` |
 | IDL, JSON Schema, OpenAPI and error codes agree | L0–L1 | `tests/test_idl_parity.py`, `test_schemas.py`, `test_openapi.py` |
 | The contract hash is reproducible from the files | L0 | `tests/test_manifest.py`; `generate_manifest.py --check` |
 | The contract exposes no hardware primitives | L0 | `tests/test_no_hardware.py` |
 | The v0.1.0 tag is signed and verified | L0 | `v0.1.0` tag on GitHub (`verified=true`) |
 | The signed v0.2.0 tag is GitHub-verified | L0 | `v0.2.0` tag; `docs/CONTRACT_AUDIT.md` |
 | `v0.3.0` is an annotated tag at the release commit | L0 | `git cat-file tag v0.3.0` → `9b643e2` |
+| `v0.5.0` is an annotated tag at the `SkillIntent` commit | L0 | `git cat-file tag v0.5.0` → `ffc2272`; `git ls-remote --tags origin` |
+| `SkillIntent` has an IDL definition and a JSON Schema entry | L0 | `msg/SkillIntent.msg`; `schemas/messages.v1.schema.json`; `tests/test_schemas.py` |
 | robot-profile v2 accepts the n-DoF chain profiles | L0 | `tests/test_schemas.py`; `schemas/robot-profile.v2.schema.json` |
 | Offline artifact contract golden vectors pass | L0 | `tests/test_offline_artifact_contract.py` (4 tests) |
 | The audit was signed before the IDL was defined | L0 | `docs/CONTRACT_AUDIT.md` |
@@ -40,11 +44,12 @@
 | Item | Reason | Risk |
 |---|---|---|
 | TypeScript bindings | Not generated | Web/Studio consumers cannot use generated types |
-| `v0.3.0` signature | The tag is annotated but unsigned locally; no GitHub verification is recorded | The release provenance is weaker than `v0.2.0` |
-| `v0.4.0` release | `VERSION` and the manifest are 0.4.0, but no `v0.4.0` tag exists | Consumers cannot pin a tagged v0.4.0 |
+| `v0.3.0` / `v0.5.0` signature | Both tags are annotated but unsigned; no GitHub verification is recorded | Release provenance is weaker than `v0.2.0` |
+| `v0.4.0` release | Superseded by v0.5.0 before tagging; no `v0.4.0` tag exists | Consumers cannot pin a tagged v0.4.0 |
 | Contract behavior inside a runtime | This repository has no nodes | Runtime semantics are covered by `jcheng-system` acceptance, not here |
-| Compatibility with a later contract version | Only v0.1.0–v0.3.0 tags exist | The first breaking change has no prior-version test |
-| Every consumer hand-shakes the hash | Consumers declare `>=0.3,<0.4`; none pins v0.4.0 | A drifted consumer may fail only at deployment |
+| Compatibility with a later contract version | Only v0.1.0, v0.2.0, v0.3.0 and v0.5.0 tags exist | The first breaking change has no prior-version test |
+| Every consumer hand-shakes the hash | `jcheng-system` pins v0.5.0 and the system lock records applications/studio/teleop at `>=0.5,<0.6`; other capability repositories were not re-checked in this pass | A drifted consumer may fail only at deployment |
+| `SkillIntent` at runtime | No consumer is enabled by this release; the system intake, domain-42 relays and the learning node are separate changes | The message has no end-to-end runtime evidence yet |
 
 ## 4. Limitations
 
@@ -54,6 +59,8 @@
   into this contract.
 - `intent_source` is a capability-manifest class only; it grants no motion
   authority and does not close teleop M2.
+- `SkillIntent` is a proposal vocabulary only: it carries no lease, is not
+  motion authority and no consumer is enabled by the v0.5.0 contract alone.
 - No safety or timing behavior is verified by this repository; it defines the
   vocabulary for those checks.
 
