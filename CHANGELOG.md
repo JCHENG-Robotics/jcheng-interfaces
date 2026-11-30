@@ -9,11 +9,13 @@ All notable changes to this project are documented here. Format based on
 ## [0.5.0] — 2026-11-30
 
 Additive IDL release: the `SkillIntent` capability-plane message for policy
-proposals (proposal merged in `d3a50e1`, PR #25). `interface_manifest.json` is
-`sha256:d2185f40…`; the contract hash changes and consumers must re-pin. No
-`v0.5.0` tag exists yet, so `v0.3.0` remains the last tagged release. This
-release enables no consumer: the system `SkillIntake`, the domain-42 state and
-camera relays, and the learning node are separate prerequisites.
+proposals (proposal merged in `d3a50e1`, PR #25; message merged in `ffc2272`,
+PR #26). `interface_manifest.json` is `sha256:d2185f40…`; the contract hash
+changes and consumers must re-pin. The annotated tag `v0.5.0` was created at
+`ffc2272`; `v0.4.0` was superseded before tagging and has no tag. This release
+enables no consumer by itself: the system `SkillIntake`, the domain-42 state
+and camera relays, and the learning node are separate prerequisites and are
+recorded as such in `jcheng-system` and `jcheng-learning`.
 
 ### Added
 
@@ -21,14 +23,21 @@ camera relays, and the learning node are separate prerequisites.
   proposal with per-step gripper positions, model/profile hashes, observation
   provenance, `seq` and deadman fields. It carries no lease and is not motion
   authority; the system lease, deadman, limits and stop latch still decide.
+- The `SkillIntent` JSON Schema definition in `schemas/messages.v1.schema.json`,
+  the CMake entry and the schema-def test
+  (`ros2_ws/src/jcheng_interfaces/CMakeLists.txt`, `tests/test_schemas.py`).
+- Proposal `docs/proposals/skill-intent-surface.md`: the reserved topic
+  `/jcheng/intent/skill` on domain 42 (best effort, depth 1, 2 Hz nominal),
+  fail-closed intake behavior and the lease relationship. Proposal only; no
+  IDL, schema or consumer change in that document.
 
 ## [0.4.0] — 2026-11-30
 
 Additive `capability-manifest` release: the `intent_source` capability class.
 `interface_manifest.json` is `sha256:476e5560…`; the schema changed, so the
 contract hash changes and consumers must re-pin. No IDL or message change.
-`VERSION` and the package version are 0.4.0; no `v0.4.0` tag exists yet, so
-`v0.3.0` remains the last tagged release.
+`VERSION` and the package version are 0.4.0; no `v0.4.0` tag exists (v0.5.0
+superseded it and is the tagged release).
 
 ### Changed
 

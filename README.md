@@ -4,17 +4,19 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.4.0 as of 2026-11-30. The contract audit is
+> Status: **Experimental** — v0.5.0 as of 2026-11-30. The contract audit is
 > signed, the contract test suite passes in CI, and the signed `v0.2.0` tag is
 > GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
-> contract and robot-profile v2; v0.4.0 adds the `intent_source` capability
-> class and is not tagged yet. No runtime nodes, hardware access or vendor
+> contract and robot-profile v2; v0.4.0 added the `intent_source` capability
+> class; v0.5.0 adds the `SkillIntent` capability-plane message (PR #26) after
+> the skill-intent proposal (PR #25) and is tagged at `ffc2272`. `v0.4.0` was
+> superseded before tagging. No runtime nodes, hardware access or vendor
 > dependencies.
 > English canonical; the Chinese README is a translation.
 
 ## 1. Responsibility
 
-- One ROS 2 package, `jcheng_interfaces`: 14 msg / 10 srv / 1 action.
+- One ROS 2 package, `jcheng_interfaces`: 15 msg / 10 srv / 1 action.
 - JSON Schema, OpenAPI `/v1`, WebSocket `/v1` and the error-code registry.
 - Pure Python contract bindings, `jcheng_contracts`.
 - The `contract_hash` and `interface_manifest.json`.
@@ -43,10 +45,10 @@ therefore: **audit first, define second**.
 - [Version policy](docs/VERSIONING.md)
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 
-## 3. v0.4 layout
+## 3. v0.5 layout
 
 ```text
-ros2_ws/src/jcheng_interfaces/    # 14 msg / 10 srv / 1 action
+ros2_ws/src/jcheng_interfaces/    # 15 msg / 10 srv / 1 action
 schemas/                          # JSON Schema / OpenAPI / WS / error codes
 python/jcheng_contracts/          # Python bindings and manifest tooling
 tests/                            # contract / compatibility / parity tests
@@ -61,15 +63,28 @@ added `robot-profile.v2` (bus-agnostic n-DoF profiles with per-chain
 workspace/tip, `kind` and a typed gripper), `chain_id` on `MotionCommand`,
 `TeleopCommand` and `ControlLease` (empty = default chain), `RobotState.chain_ids`
 and a profile-driven `GripperCommand.unit`, removing the fixed 2.22 rad upper
-bound. v0.4.0 changes only `schemas/capability-manifest.v1.schema.json`:
+bound. v0.4.0 changed only `schemas/capability-manifest.v1.schema.json`:
 `intent_source` joins the `safety.class` enum and grants no motion authority;
-the system lease, deadman, limits and stop latch still decide.
+the system lease, deadman, limits and stop latch still decide. v0.5.0 adds
+`SkillIntent.msg`: a bounded 50-step absolute-joint plus gripper proposal from a
+policy, with model/profile hashes, observation provenance, `seq` and deadman
+fields. It carries no lease, is not motion authority and is not a trajectory
+command; the reserved topic is `/jcheng/intent/skill` on domain 42
+(best-effort, depth 1). The JSON Schema definition and the schema-def test
+land in the same change.
 
-The IDL and ROS message set are unchanged since v0.1 (14 msg / 10 srv /
-1 action). The current contract hash is `sha256:476e5560…`; v0.3.0 changed it
-because the IDL and schemas changed, and v0.4.0 changed it again because the
-capability-manifest schema is covered by the hash. Consumers pinned to an older
-hash must re-pin. TypeScript bindings are still planned for M2.3.
+The IDL and ROS message set changed in v0.5.0 (14 → 15 msg); the srv and action
+sets are unchanged since v0.1 (15 msg / 10 srv / 1 action). The current
+contract hash is `sha256:d2185f40…`; v0.3.0 changed it because the IDL and
+schemas changed, v0.4.0 because the capability-manifest schema is covered by
+the hash, and v0.5.0 because `SkillIntent.msg` and its schema entry are covered
+too. Consumers pinned to an older hash must re-pin. TypeScript bindings are
+still planned for M2.3.
+
+The `v0.5.0` annotated tag was created at `ffc2272` (the `SkillIntent` commit).
+The change enables no consumer by itself — the system `SkillIntake`, the
+domain-42 state and camera relays, and the learning node follow in their own
+repositories.
 
 ## 4. Requirements
 
@@ -117,6 +132,7 @@ change; CI uses `--check` and rejects a stale manifest.
 | Manifest and contract hash match the files | Verified (L0) | `interface_manifest.json`; `generate_manifest.py --check` |
 | No hardware primitives, no runtime nodes | Verified (L0) | `check_no_hardware.py`; repository gate |
 | robot-profile v2 and offline artifact contract | Verified (L0) | `tests/test_schemas.py`, `tests/test_offline_artifact_contract.py` |
+| `SkillIntent` message and JSON Schema definition | Verified (L0) | `ros2_ws/src/jcheng_interfaces/msg/SkillIntent.msg`; `tests/test_schemas.py`; manifest `sha256:d2185f40…` |
 | TypeScript bindings | Not provided | Planned for M2.3 |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
