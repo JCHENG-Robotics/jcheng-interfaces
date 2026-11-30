@@ -11,6 +11,8 @@ All notable changes to this project are documented here. Format based on
 Additive `capability-manifest` release: the `intent_source` capability class.
 `interface_manifest.json` is `sha256:476e5560…`; the schema changed, so the
 contract hash changes and consumers must re-pin. No IDL or message change.
+`VERSION` and the package version are 0.4.0; no `v0.4.0` tag exists yet, so
+`v0.3.0` remains the last tagged release.
 
 ### Changed
 

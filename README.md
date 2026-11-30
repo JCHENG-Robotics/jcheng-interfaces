@@ -4,10 +4,12 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.2.0 as of 2026-11-27. The contract audit is
+> Status: **Experimental** — v0.4.0 as of 2026-11-30. The contract audit is
 > signed, the contract test suite passes in CI, and the signed `v0.2.0` tag is
-> GitHub-verified. v0.2.0 adds the additive stop-confirmation fields; no
-> runtime nodes, hardware access or vendor dependencies.
+> GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
+> contract and robot-profile v2; v0.4.0 adds the `intent_source` capability
+> class and is not tagged yet. No runtime nodes, hardware access or vendor
+> dependencies.
 > English canonical; the Chinese README is a translation.
 
 ## 1. Responsibility
@@ -41,7 +43,7 @@ therefore: **audit first, define second**.
 - [Version policy](docs/VERSIONING.md)
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 
-## 3. v0.2 layout
+## 3. v0.4 layout
 
 ```text
 ros2_ws/src/jcheng_interfaces/    # 14 msg / 10 srv / 1 action
@@ -52,12 +54,22 @@ tools/                            # manifest / schema / hardware-primitive check
 interface_manifest.json           # per-file hashes + contract hash
 ```
 
-v0.2 is an additive schema release: `StopResponse` gains `confirmation`
-(`request_accepted` / `backend_confirmed`), `physical_stop=unverified` and the
-optional `requested_at` timestamp. The IDL, ROS message set and WebSocket
-protocol are unchanged; the contract hash changes because the OpenAPI schema is
-covered by it. The full suite passes locally; TypeScript bindings are still
-planned for M2.3.
+v0.2 was the additive stop-confirmation release: `StopResponse` gained
+`confirmation` (`request_accepted` / `backend_confirmed`),
+`physical_stop=unverified` and the optional `requested_at` timestamp. v0.3.0
+added `robot-profile.v2` (bus-agnostic n-DoF profiles with per-chain
+workspace/tip, `kind` and a typed gripper), `chain_id` on `MotionCommand`,
+`TeleopCommand` and `ControlLease` (empty = default chain), `RobotState.chain_ids`
+and a profile-driven `GripperCommand.unit`, removing the fixed 2.22 rad upper
+bound. v0.4.0 changes only `schemas/capability-manifest.v1.schema.json`:
+`intent_source` joins the `safety.class` enum and grants no motion authority;
+the system lease, deadman, limits and stop latch still decide.
+
+The IDL and ROS message set are unchanged since v0.1 (14 msg / 10 srv /
+1 action). The current contract hash is `sha256:476e5560…`; v0.3.0 changed it
+because the IDL and schemas changed, and v0.4.0 changed it again because the
+capability-manifest schema is covered by the hash. Consumers pinned to an older
+hash must re-pin. TypeScript bindings are still planned for M2.3.
 
 ## 4. Requirements
 
@@ -101,9 +113,10 @@ change; CI uses `--check` and rejects a stale manifest.
 
 | Claim | Status | Evidence |
 |---|---|---|
-| IDL / Schema / OpenAPI / error-code parity | Verified (L0–L1) | 15 contract tests; `contract-ci` |
+| IDL / Schema / OpenAPI / error-code parity | Verified (L0–L1) | 26 contract tests; `contract-ci` |
 | Manifest and contract hash match the files | Verified (L0) | `interface_manifest.json`; `generate_manifest.py --check` |
 | No hardware primitives, no runtime nodes | Verified (L0) | `check_no_hardware.py`; repository gate |
+| robot-profile v2 and offline artifact contract | Verified (L0) | `tests/test_schemas.py`, `tests/test_offline_artifact_contract.py` |
 | TypeScript bindings | Not provided | Planned for M2.3 |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
