@@ -4,16 +4,17 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.6.0 (pending tag) as of 2026-12-01. The contract
-> audit is signed, the contract test suite passes in CI, and the signed
-> `v0.2.0` tag is GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the
-> multi-chain contract and robot-profile v2; v0.4.0 added the `intent_source`
-> capability class; v0.5.0 adds the `SkillIntent` capability-plane message
-> (PR #26) after the skill-intent proposal (PR #25) and is tagged at `ffc2272`.
-> v0.6.0 adds the additive `robot-profile.v2` kind `ethernet_arm` for vendor
-> Ethernet realtime arms (ROKAE xCore AR5), which are neither CAN nor EtherCAT.
-> `v0.4.0` was superseded before tagging. No runtime nodes, hardware access or
-> vendor dependencies.
+> Status: **Experimental** — v0.6.0 (annotated tag `v0.6.0` → `29fc545`,
+> 2026-12-01) as of 2026-12-01. The contract audit is signed, the contract test
+> suite passes in CI, and the signed `v0.2.0` tag is GitHub-verified. v0.3.0
+> (annotated tag, 2026-11-28) added the multi-chain contract and robot-profile
+> v2; v0.4.0 added the `intent_source` capability class; v0.5.0 added the
+> `SkillIntent` capability-plane message (PR #26) after the skill-intent
+> proposal (PR #25) and is tagged at `ffc2272`. v0.6.0 adds the additive
+> `robot-profile.v2` kind `ethernet_arm` for vendor Ethernet realtime arms
+> (ROKAE xCore AR5), which are neither CAN nor EtherCAT. `v0.4.0` was
+> superseded before tagging. No runtime nodes, hardware access or vendor
+> dependencies.
 > English canonical; the Chinese README is a translation.
 
 ## 1. Responsibility
@@ -47,7 +48,7 @@ therefore: **audit first, define second**.
 - [Version policy](docs/VERSIONING.md)
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 
-## 3. v0.5 layout
+## 3. v0.6 layout
 
 ```text
 ros2_ws/src/jcheng_interfaces/    # 15 msg / 10 srv / 1 action
@@ -73,20 +74,28 @@ policy, with model/profile hashes, observation provenance, `seq` and deadman
 fields. It carries no lease, is not motion authority and is not a trajectory
 command; the reserved topic is `/jcheng/intent/skill` on domain 42
 (best-effort, depth 1). The JSON Schema definition and the schema-def test
-land in the same change.
+land in the same change. v0.6.0 adds `ethernet_arm` to the `robot-profile.v2`
+`kind` enum for vendor Ethernet realtime arms (ROKAE xCore AR5); it requires
+`joints[].index`, the same cross-field rule as `can_arm` / `ethercat_arm`, and
+changes no existing profile.
 
 The IDL and ROS message set changed in v0.5.0 (14 → 15 msg); the srv and action
 sets are unchanged since v0.1 (15 msg / 10 srv / 1 action). The current
-contract hash is `sha256:d2185f40…`; v0.3.0 changed it because the IDL and
+contract hash is `sha256:60e9afd2…`; v0.3.0 changed it because the IDL and
 schemas changed, v0.4.0 because the capability-manifest schema is covered by
-the hash, and v0.5.0 because `SkillIntent.msg` and its schema entry are covered
-too. Consumers pinned to an older hash must re-pin. TypeScript bindings are
-still planned for M2.3.
+the hash, v0.5.0 because `SkillIntent.msg` and its schema entry are covered,
+and v0.6.0 because the robot-profile v2 schema is covered too. Consumers
+pinned to an older hash must re-pin. TypeScript bindings are still planned for
+M2.3.
 
-The `v0.5.0` annotated tag was created at `ffc2272` (the `SkillIntent` commit).
-The change enables no consumer by itself — the system `SkillIntake`, the
+The `v0.5.0` annotated tag was created at `ffc2272` (the `SkillIntent` commit)
+and the `v0.6.0` annotated tag at `29fc545` (the `ethernet_arm` commit). The
+v0.5.0 change enables no consumer by itself — the system `SkillIntake`, the
 domain-42 state and camera relays, and the learning node follow in their own
-repositories.
+repositories. On 2026-12-01 `jcheng-system`, `jcheng-studio`,
+`jcheng-applications` and `jcheng-teleop` re-pinned to v0.6.0;
+`jcheng-learning` remains on v0.5.0, and the older capability repositories
+(mobile, devices, scenarios, simulation) remain on v0.3.0.
 
 ## 4. Requirements
 

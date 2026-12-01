@@ -4,13 +4,13 @@
 
 JCHENG Robotics 的统一接口契约仓库。
 
-> 状态：**实验性** — v0.6.0（待打标签，2026-12-01）。契约审计已签字；契约测试
-> 通过 CI；签名标签 `v0.2.0` 已通过 GitHub 验证；v0.3.0（附注标签，2026-11-28）
-> 增加多链契约与 robot-profile v2；v0.4.0 增加 `intent_source` 能力类；
-> v0.5.0 在 skill-intent 提案（PR #25）之后增加 `SkillIntent` 能力面消息
-> （PR #26），并在 `ffc2272` 打标签；v0.6.0 增加 `robot-profile.v2` 的
-> `ethernet_arm` kind，用于厂商以太网实时臂（ROKAE xCore AR5），既不是 CAN
-> 也不是 EtherCAT。v0.4.0 在打标签前已被取代。
+> 状态：**实验性** — v0.6.0（附注标签 `v0.6.0` → `29fc545`，2026-12-01）。
+> 契约审计已签字；契约测试通过 CI；签名标签 `v0.2.0` 已通过 GitHub 验证；
+> v0.3.0（附注标签，2026-11-28）增加多链契约与 robot-profile v2；v0.4.0 增加
+> `intent_source` 能力类；v0.5.0 在 skill-intent 提案（PR #25）之后增加
+> `SkillIntent` 能力面消息（PR #26），并在 `ffc2272` 打标签；v0.6.0 增加
+> `robot-profile.v2` 的 `ethernet_arm` kind，用于厂商以太网实时臂
+> （ROKAE xCore AR5），既不是 CAN 也不是 EtherCAT。v0.4.0 在打标签前已被取代。
 > 不包含节点、硬件访问或厂商依赖。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
