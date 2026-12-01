@@ -6,6 +6,17 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-01
+
+Additive schema release: `robot-profile.v2` `kind` gains `ethernet_arm` for
+vendor Ethernet realtime arms (ROKAE xCore AR5), which are neither CAN nor
+EtherCAT. `ethernet_arm` requires `joints[].index`, the same cross-field rule
+as `can_arm`/`ethercat_arm`; no existing profile changes. The manifest hash
+changes and consumers must re-pin.
+
+### Added
+- `robot-profile.v2` `kind: ethernet_arm` (v2 schema only; v1 is unchanged).
+
 ## [0.5.0] — 2026-11-30
 
 Additive IDL release: the `SkillIntent` capability-plane message for policy
