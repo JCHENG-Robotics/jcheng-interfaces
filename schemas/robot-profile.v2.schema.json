@@ -9,8 +9,8 @@
   "properties": {
     "schema_version": {"const": 2},
     "kind": {
-      "enum": ["bus_servo", "can_arm", "ethercat_arm"],
-      "description": "bus_servo requires joints[].servo_id; can_arm and ethercat_arm require joints[].index."
+      "enum": ["bus_servo", "can_arm", "ethercat_arm", "ethernet_arm"],
+      "description": "bus_servo requires joints[].servo_id; can_arm, ethercat_arm and ethernet_arm require joints[].index. ethernet_arm covers vendor Ethernet realtime arms (for example ROKAE xCore), which are neither CAN nor EtherCAT."
     },
     "robot": {"type": "string", "minLength": 1},
     "profile_version": {"type": "string", "minLength": 1},
@@ -63,7 +63,7 @@
           "name": {"type": "string", "minLength": 1},
           "chain": {"type": "string", "minLength": 1},
           "type": {"enum": ["revolute", "prismatic"], "default": "revolute"},
-          "index": {"type": "integer", "minimum": 1, "description": "1-based vendor joint index; can_arm and ethercat_arm only."},
+          "index": {"type": "integer", "minimum": 1, "description": "1-based vendor joint index; can_arm, ethercat_arm and ethernet_arm only."},
           "servo_id": {"type": "integer", "minimum": 1, "description": "Bus-servo id; bus_servo only."},
           "lower_rad": {"type": "number"},
           "upper_rad": {"type": "number"},

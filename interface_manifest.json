@@ -1,5 +1,5 @@
 {
-  "contract_hash": "sha256:d2185f4036e1c246c51d916c98c601811b7b9f458abeb770a9f7dab36e972027",
+  "contract_hash": "sha256:60e9afd29a19fcc67318350b92287a38aca8ec26da2e4d7a7f4e800eacef48cb",
   "files": {
     "ros2_ws/src/jcheng_interfaces/action/ExecuteMotion.action": "343d434d456b32c4a76e25f498b13663d74913903c4cf5f757ca3cd1df428be2",
     "ros2_ws/src/jcheng_interfaces/msg/BasePulse.msg": "9623e779bddb8281de7ed71b60b9029921ae71412c749731e2bd3ffa0bd929e1",
@@ -36,7 +36,7 @@
     "schemas/messages.v1.schema.json": "2a5677aa21c2c193b33cadc1ccb4fbcf926fc9da0ba8eab8a0e58971a011dcb6",
     "schemas/openapi/jcheng-gateway.v1.yaml": "26ab05831e83ed3a2151486353ef16f5479497f5cb5a1afae4d2fc345408de5f",
     "schemas/robot-profile.v1.schema.json": "084e178aeb4aa152b40d1970c668022521757210c7e260ed592cde01aede7ef2",
-    "schemas/robot-profile.v2.schema.json": "af09745398868601337f57f9e169469a2441d65a12e4e1943cb27960c8e54444",
+    "schemas/robot-profile.v2.schema.json": "5b2bbfb1c53682a29142f7fc111a43140242af502703f4fe1ffcf7d134b1171c",
     "schemas/safety-profile.v1.schema.json": "5b1a2abdbd8c6af802f2faf316fc7282781d5dcc163a1cd9c8ff5baed0477249",
     "schemas/ws/jcheng-ws.v1.json": "705e86e5684f5a064894e840ffbae88523ffe365cc0bfa805573d24a54e640ba"
   },
@@ -47,5 +47,5 @@
   "package": "jcheng_interfaces",
   "ros_type_hashes": {},
   "schema_version": 1,
-  "version": "0.5.0"
+  "version": "0.6.0"
 }
