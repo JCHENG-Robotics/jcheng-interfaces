@@ -74,7 +74,11 @@ def test_config_fixtures(root: Path, fixtures: Path) -> None:
 
 def test_robot_profile_v2_fixtures(root: Path, fixtures: Path) -> None:
     schema = load_json(root / "schemas" / "robot-profile.v2.schema.json")
-    for name in ("robot_profile_v2_piper.json", "robot_profile_v2_bus_servo.json"):
+    for name in (
+        "robot_profile_v2_piper.json",
+        "robot_profile_v2_bus_servo.json",
+        "robot_profile_v2_ar5_impedance.json",
+    ):
         validate_instance(load_json(fixtures / name), schema)
 
 
@@ -92,6 +96,50 @@ def test_robot_profile_v2_bus_fields_follow_kind(root: Path, fixtures: Path) -> 
     wrong["joints"][0]["index"] = 1
     with pytest.raises(ValueError, match="index"):
         validate_instance(wrong, schema)
+
+
+def test_ethernet_backend_is_ethernet_arm_only(
+    root: Path, fixtures: Path
+) -> None:
+    schema = load_json(root / "schemas" / "robot-profile.v2.schema.json")
+    piper = load_json(fixtures / "robot_profile_v2_piper.json")
+
+    wrong = deepcopy(piper)
+    wrong["chains"][0]["backend"] = {"type": "rokae_xcore"}
+    with pytest.raises(ValueError):
+        validate_instance(wrong, schema)
+
+
+def test_ethernet_impedance_requires_complete_site_truth(
+    root: Path, fixtures: Path
+) -> None:
+    schema = load_json(root / "schemas" / "robot-profile.v2.schema.json")
+    ar5 = load_json(fixtures / "robot_profile_v2_ar5_impedance.json")
+
+    # control_mode=joint_impedance must carry the impedance block.
+    missing = deepcopy(ar5)
+    del missing["chains"][0]["backend"]["impedance"]
+    with pytest.raises(ValueError):
+        validate_instance(missing, schema)
+
+    # Stiffness is a per-joint vector and must have exactly 7 entries.
+    short = deepcopy(ar5)
+    short["chains"][0]["backend"]["impedance"]["joint_stiffness"] = [100] * 6
+    with pytest.raises(ValueError):
+        validate_instance(short, schema)
+
+    # ROKAE accepts a 2..15 degree position-deviation threshold.
+    out_of_range = deepcopy(ar5)
+    out_of_range["chains"][0]["backend"]["impedance"][
+        "max_position_deviation_rad"
+    ] = 0.5
+    with pytest.raises(ValueError):
+        validate_instance(out_of_range, schema)
+
+    # joint_position does not require impedance and remains valid.
+    position = deepcopy(ar5)
+    position["chains"][0]["backend"] = {"type": "rokae_xcore"}
+    validate_instance(position, schema)
 
 
 def test_robot_profile_v2_requires_chains_and_typed_gripper(

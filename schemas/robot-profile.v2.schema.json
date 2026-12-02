@@ -47,6 +47,10 @@
               "lower": {"$ref": "#/$defs/vec3"},
               "upper": {"$ref": "#/$defs/vec3"}
             }
+          },
+          "backend": {
+            "$ref": "#/$defs/ethernet_backend",
+            "description": "Optional ethernet_arm vendor backend settings. Only valid for kind=ethernet_arm; this is physical/site truth, not a motion authorization."
           }
         }
       }
@@ -207,6 +211,10 @@
       "if": {"required": ["kind"], "properties": {"kind": {"const": "bus_servo"}}},
       "then": {"properties": {"joints": {"items": {"required": ["servo_id"]}}}},
       "else": {"properties": {"joints": {"items": {"required": ["index"]}}}}
+    },
+    {
+      "if": {"required": ["kind"], "properties": {"kind": {"not": {"const": "ethernet_arm"}}}},
+      "then": {"properties": {"chains": {"items": {"not": {"required": ["backend"]}}}}}
     }
   ],
   "$defs": {
@@ -215,6 +223,60 @@
       "minItems": 3,
       "maxItems": 3,
       "items": {"type": "number"}
+    },
+    "ethernet_backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Vendor backend settings for one ethernet_arm chain. Control mode and impedance are site truth; the runtime still requires the system lease, measured start state and limits before motion.",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["rokae_xcore"]},
+        "control_mode": {
+          "enum": ["joint_position", "joint_impedance"],
+          "default": "joint_position"
+        },
+        "impedance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "joint_stiffness",
+            "joint_damping",
+            "max_position_deviation_rad",
+            "joint_filter_cutoff_hz",
+            "confirmed"
+          ],
+          "properties": {
+            "joint_stiffness": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {"type": "number", "exclusiveMinimum": 0}
+            },
+            "joint_damping": {
+              "type": "array",
+              "minItems": 7,
+              "maxItems": 7,
+              "items": {"type": "number", "minimum": 0}
+            },
+            "max_position_deviation_rad": {
+              "type": "number",
+              "minimum": 0.03490658503988659,
+              "maximum": 0.2617993877991494
+            },
+            "joint_filter_cutoff_hz": {"type": "number", "minimum": 0},
+            "confirmed": {"type": "boolean"}
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["control_mode"],
+            "properties": {"control_mode": {"const": "joint_impedance"}}
+          },
+          "then": {"required": ["impedance"]}
+        }
+      ]
     }
   }
 }
