@@ -1,0 +1,35 @@
+{
+  "intent_id": "intent-servo-1",
+  "idempotency_key": "idem-servo-1",
+  "lease_id": "lease-1",
+  "source": "jcheng-servo",
+  "kind": "SERVO",
+  "profile": "pose",
+  "contract": {
+    "major": 0,
+    "minor": 7,
+    "patch": 0,
+    "contract_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "joint_names": [
+    "joint1",
+    "joint2",
+    "joint3",
+    "joint4",
+    "joint5",
+    "joint6"
+  ],
+  "target_positions": [
+    0.01,
+    0.02,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_velocity_rad_s": 0.5,
+  "duration_s": 0.1,
+  "verify_bus": true,
+  "require_measured_state": true,
+  "expected_profile_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}

@@ -31,6 +31,7 @@ def test_messages_schema_defs(root: Path) -> None:
 def test_message_fixtures(root: Path, fixtures: Path) -> None:
     mapping = {
         "motion_command.json": "MotionCommand",
+        "motion_command_servo.json": "MotionCommand",
         "safety_state.json": "SafetyState",
         "control_lease.json": "ControlLease",
         "robot_state.json": "RobotState",
@@ -39,6 +40,18 @@ def test_message_fixtures(root: Path, fixtures: Path) -> None:
     }
     for name, message in mapping.items():
         validate_message(message, load_json(fixtures / name), root)
+
+
+def test_servo_kind_requires_the_pose_profile(root: Path, fixtures: Path) -> None:
+    command = load_json(fixtures / "motion_command_servo.json")
+    assert command["kind"] == "SERVO"
+    assert command["profile"] == "pose"
+    validate_message("MotionCommand", command, root)
+
+    unknown = deepcopy(command)
+    unknown["kind"] = "SERVO_REGISTER"
+    with pytest.raises(ValueError):
+        validate_message("MotionCommand", unknown, root)
 
 
 def test_config_fixtures(root: Path, fixtures: Path) -> None:

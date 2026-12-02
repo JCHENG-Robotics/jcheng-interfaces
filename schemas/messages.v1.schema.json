@@ -128,7 +128,7 @@
         "idempotency_key": {"type": "string", "minLength": 1},
         "lease_id": {"type": "string", "minLength": 1},
         "source": {"type": "string", "minLength": 1},
-        "kind": {"enum": ["JOINT_TRAJECTORY", "JOINT_STEP", "POSE", "HOME", "BASE_PULSE", "GRIPPER"]},
+        "kind": {"enum": ["JOINT_TRAJECTORY", "JOINT_STEP", "POSE", "HOME", "BASE_PULSE", "GRIPPER", "SERVO"]},
         "profile": {"enum": ["moveit", "step", "pose", "fast", "base", "gripper"]},
         "chain_id": {"type": "string"},
         "contract": {"$ref": "#/$defs/ContractVersion"},

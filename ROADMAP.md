@@ -1,11 +1,12 @@
 # jcheng-interfaces roadmap
 
-> Status: **v0.6.0** as of 2026-12-01. The `v0.6.0` annotated tag exists at
-> `29fc545`; `v0.5.0` is tagged at `ffc2272`; `v0.4.0` was superseded before
-> tagging and has no tag. The signed `v0.2.0` tag is GitHub-verified.
-> `jcheng-system`, `jcheng-studio`, `jcheng-applications` and `jcheng-teleop`
-> pin v0.6.0 (`>=0.6,<0.7`); `jcheng-learning` remains on v0.5.0; the older
-> capability repositories remain on v0.3.0; cross-language bindings remain.
+> Status: **v0.6.0** is tagged as of 2026-12-01; **v0.7.0 is unreleased**. The
+> `v0.6.0` annotated tag exists at `29fc545`; `v0.5.0` is tagged at `ffc2272`;
+> `v0.4.0` was superseded before tagging and has no tag. The signed `v0.2.0`
+> tag is GitHub-verified. `jcheng-system`, `jcheng-studio`, `jcheng-applications`
+> and `jcheng-teleop` pin v0.6.0 (`>=0.6,<0.7`); `jcheng-learning` remains on
+> v0.5.0; the older capability repositories remain on v0.3.0; cross-language
+> bindings remain.
 
 ## Current state
 
@@ -18,9 +19,10 @@
 | v0.4.0 `intent_source` capability class | Complete, untagged (2026-11-30) | `schemas/capability-manifest.v1.schema.json`; superseded by v0.5.0 |
 | v0.5.0 `SkillIntent` capability-plane message | Complete, tagged (2026-11-30) | Annotated tag `v0.5.0` → `ffc2272`; `msg/SkillIntent.msg`; manifest `sha256:d2185f40…` |
 | v0.6.0 `ethernet_arm` profile kind | Complete, tagged (2026-12-01) | Annotated tag `v0.6.0` → `29fc545`; `schemas/robot-profile.v2.schema.json`; manifest `sha256:60e9afd2…` |
+| v0.7.0 `SERVO` motion kind | In progress, unreleased (2026-12-02) | `MotionCommand.kind: SERVO`; `schemas/messages.v1.schema.json`; manifest `sha256:fe6b9b98…`; no tag |
 | Skill-intent surface proposal | Proposal merged (2026-11-30) | `docs/proposals/skill-intent-surface.md` (PR #25); message landed in PR #26 |
 | Offline artifact contract v1 | Accepted (2026-11-28) | `docs/proposals/offline-artifact-contract-v1.md`; `tests/test_offline_artifact_contract.py` |
-| Contract hash and manifest | Complete | `interface_manifest.json` (`sha256:60e9afd2…`) |
+| Contract hash and manifest | Complete | `interface_manifest.json` (`sha256:fe6b9b98…`, v0.7.0 unreleased) |
 | Contract CI | Complete | `.github/workflows/ci.yml` (`contract-ci`) |
 | TypeScript bindings | Not started | — |
 | Consumer adoption | In progress | `jcheng-system` pins v0.6.0 (`configs/contract.yaml`, `locks/ecosystem.lock.yaml`); applications, studio and teleop declare `>=0.6,<0.7`; learning is on `>=0.5,<0.6`; mobile, devices, scenarios and simulation remain on `>=0.3,<0.4`; perception has a recorded runtime waiver |
