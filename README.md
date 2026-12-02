@@ -4,17 +4,20 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.6.0 (annotated tag `v0.6.0` → `29fc545`,
-> 2026-12-01) as of 2026-12-01. The contract audit is signed, the contract test
-> suite passes in CI, and the signed `v0.2.0` tag is GitHub-verified. v0.3.0
-> (annotated tag, 2026-11-28) added the multi-chain contract and robot-profile
-> v2; v0.4.0 added the `intent_source` capability class; v0.5.0 added the
-> `SkillIntent` capability-plane message (PR #26) after the skill-intent
-> proposal (PR #25) and is tagged at `ffc2272`. v0.6.0 adds the additive
-> `robot-profile.v2` kind `ethernet_arm` for vendor Ethernet realtime arms
-> (ROKAE xCore AR5), which are neither CAN nor EtherCAT. `v0.4.0` was
-> superseded before tagging. No runtime nodes, hardware access or vendor
-> dependencies.
+> Status: **Experimental** — v0.6.0 is tagged (annotated `v0.6.0` → `29fc545`,
+> 2026-12-01); **v0.7.0 is unreleased**. The contract audit is signed, the
+> contract test suite passes in CI, and the signed `v0.2.0` tag is
+> GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
+> contract and robot-profile v2; v0.4.0 added the `intent_source` capability
+> class; v0.5.0 added the `SkillIntent` capability-plane message (PR #26)
+> after the skill-intent proposal (PR #25) and is tagged at `ffc2272`; v0.6.0
+> added the additive `robot-profile.v2` kind `ethernet_arm` for vendor
+> Ethernet realtime arms (ROKAE xCore AR5), which are neither CAN nor
+> EtherCAT. v0.7.0 adds the additive `MotionCommand.kind: SERVO`, a bounded
+> one-tick joint setpoint (not a raw servo/register command) that reuses the
+> `pose` profile; no tag is created until the Board release review.
+> `v0.4.0` was superseded before tagging. No runtime nodes, hardware access or
+> vendor dependencies.
 > English canonical; the Chinese README is a translation.
 
 ## 1. Responsibility

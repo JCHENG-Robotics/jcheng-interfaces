@@ -6,6 +6,25 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.7.0] — 2026-12-02
+
+Additive IDL/schema release: `MotionCommand.kind` gains `SERVO`, a bounded
+one-tick joint setpoint for real-time end-effector servoing. It reuses the
+existing `joint_names`, `target_positions`, `duration_s` and
+`max_velocity_rad_s` fields and the `pose` profile; it adds no fields and no
+profile enum value, so the closed robot/safety profile schemas are unchanged.
+`SERVO` is **not** a raw bus-servo/register command: the system lease, measured
+start state, per-tick step/velocity limits and stop latch still decide. The
+contract hash changes and consumers must re-pin; no tag is created by this
+change (Board release authority).
+
+### Added
+
+- `MotionCommand.kind: SERVO` in the IDL comment and
+  `schemas/messages.v1.schema.json`, with a `kind: SERVO` fixture. The command
+  carries joint setpoints (`joint_names` + `target_positions`), `duration_s`
+  and `max_velocity_rad_s`; the client owns the Cartesian-to-joint mapping.
+
 ## [0.6.0] — 2026-12-01
 
 Additive schema release: `robot-profile.v2` `kind` gains `ethernet_arm` for

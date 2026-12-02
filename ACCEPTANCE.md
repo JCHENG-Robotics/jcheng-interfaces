@@ -3,6 +3,12 @@
 > Status: **pass** as of 2026-12-01 for the L0/L1 contract gates at v0.6.0
 > (annotated tag `v0.6.0` → `29fc545`). The last GitHub-verified tag remains
 > `v0.2.0`; `v0.4.0` was superseded before tagging.
+>
+> **0.7.0 (unreleased, 2026-12-02):** `MotionCommand.kind: SERVO`, a bounded
+> one-tick joint setpoint using the `pose` profile. Local gates pass
+> (`pytest`, `generate_manifest.py --check` with `sha256:fe6b9b98…`,
+> `check_schemas.py`, `check_no_hardware.py`, `scripts/check_repo_gate.sh`).
+> No tag or release is claimed.
 > Operator: JerichoCheng. Reviewer: JerichoSwaine (audit and PR approval).
 > Scope: contract package, schemas, Python bindings, manifest and CI.
 > No runtime node, hardware access or motion command is involved.
