@@ -14,8 +14,17 @@ existing `joint_names`, `target_positions`, `duration_s` and
 `max_velocity_rad_s` fields and the `pose` profile; it adds no fields and no
 profile enum value, so the closed robot/safety profile schemas are unchanged.
 `SERVO` is **not** a raw bus-servo/register command: the system lease, measured
-start state, per-tick step/velocity limits and stop latch still decide. The
-contract hash changes and consumers must re-pin; no tag is created by this
+start state, per-tick step/velocity limits and stop latch still decide.
+
+The same release adds an optional `chains[].backend` object to
+`robot-profile.v2` for `kind: ethernet_arm` (ROKAE xCore): `control_mode` and
+the per-joint impedance block are site truth copied from the commissioned
+hardware configuration. They are **not** a motion authorization: the runtime
+still requires the system lease, measured start state, limits and the
+vendor-confirmation flag before starting a realtime session. Existing profiles
+remain valid; `backend` is rejected for non-`ethernet_arm` kinds.
+
+The contract hash changes and consumers must re-pin; no tag is created by this
 change (Board release authority).
 
 ### Added
@@ -24,6 +33,13 @@ change (Board release authority).
   `schemas/messages.v1.schema.json`, with a `kind: SERVO` fixture. The command
   carries joint setpoints (`joint_names` + `target_positions`), `duration_s`
   and `max_velocity_rad_s`; the client owns the Cartesian-to-joint mapping.
+- `robot-profile.v2` `chains[].backend` for `ethernet_arm`: vendor
+  `rokae_xcore`, `control_mode` (`joint_position` / `joint_impedance`) and an
+  optional 7-joint `impedance` block (`joint_stiffness`, `joint_damping`,
+  `max_position_deviation_rad` within ROKAE's 2..15 degrees,
+  `joint_filter_cutoff_hz`, `confirmed`). `joint_impedance` requires the
+  `impedance` block; the fixture records the ti5robot site values
+  (stiffness 100/100/100/80/80/80/80, deviation 0.0698 rad, confirmed true).
 
 ## [0.6.0] — 2026-12-01
 
