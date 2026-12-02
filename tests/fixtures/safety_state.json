@@ -6,6 +6,8 @@
   "seq": 1,
   "state": "ARMED_IDLE",
   "stop_latched": false,
+  "safety_generation": 3,
+  "stop_kind": 0,
   "violation_codes": [],
   "violations": [],
   "config_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",

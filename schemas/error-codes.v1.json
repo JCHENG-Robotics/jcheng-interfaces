@@ -19,6 +19,7 @@
     "LEASE_PREEMPTED": {"category": "lease", "retryable": false, "http_status": 409, "description": "Control lease was preempted by a higher-priority holder."},
     "LEASE_CONFLICT": {"category": "lease", "retryable": false, "http_status": 409, "description": "Control lease is held by another holder."},
     "LEASE_REVOKED": {"category": "lease", "retryable": false, "http_status": 409, "description": "Control lease was revoked."},
+    "LEASE_GENERATION_STALE": {"category": "lease", "retryable": false, "http_status": 409, "description": "Control lease is bound to an older safety generation; a stop or reset invalidated it."},
     "NOT_LEASE_HOLDER": {"category": "lease", "retryable": false, "http_status": 403, "description": "Caller is not the current lease holder."},
     "VALIDATION_REQUIRED": {"category": "validation", "retryable": false, "http_status": 409, "description": "A valid validation_id is required before execution."},
     "VALIDATION_EXPIRED": {"category": "validation", "retryable": false, "http_status": 409, "description": "Validation result has expired."},

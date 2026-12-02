@@ -189,3 +189,35 @@ def test_chain_and_gripper_unit_fields(root: Path, fixtures: Path) -> None:
     state = load_json(fixtures / "robot_state.json")
     state["chain_ids"] = ["arm"] * len(state["joint_names"])
     validate_message("RobotState", state, root)
+
+
+def test_generation_fields_are_additive(root: Path, fixtures: Path) -> None:
+    """Old payloads without generation/stop_kind stay valid (one-minor compat)."""
+
+    legacy_lease = load_json(fixtures / "control_lease.json")
+    del legacy_lease["generation"]
+    validate_message("ControlLease", legacy_lease, root)
+
+    legacy_safety = load_json(fixtures / "safety_state.json")
+    del legacy_safety["safety_generation"]
+    del legacy_safety["stop_kind"]
+    validate_message("SafetyState", legacy_safety, root)
+
+    zero_lease = load_json(fixtures / "control_lease.json")
+    zero_lease["generation"] = 0
+    validate_message("ControlLease", zero_lease, root)
+
+    for kind in range(6):
+        safety = load_json(fixtures / "safety_state.json")
+        safety["stop_kind"] = kind
+        validate_message("SafetyState", safety, root)
+
+    bad_lease = load_json(fixtures / "control_lease.json")
+    bad_lease["generation"] = -1
+    with pytest.raises(ValueError):
+        validate_message("ControlLease", bad_lease, root)
+
+    bad_safety = load_json(fixtures / "safety_state.json")
+    bad_safety["stop_kind"] = 6
+    with pytest.raises(ValueError):
+        validate_message("SafetyState", bad_safety, root)

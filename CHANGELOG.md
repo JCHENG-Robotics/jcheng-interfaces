@@ -6,6 +6,30 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.8.0] — 2026-12-02
+
+Additive safety/lease contract release (roadmap R4, C1/C2). A control lease can
+now be bound to a safety generation, and the safety state can carry a
+generation and a classified stop kind.
+
+- `ControlLease.generation` (`uint64`, optional, default 0). 0 means "generation
+  not enabled" and preserves the pre-generation behavior for one minor version;
+  a generation-aware system always issues leases with `generation >= 1`. A lease
+  whose generation does not match `SafetyState.safety_generation` is stale and
+  must be rejected. A stop or reset invalidates every lease issued before it.
+- `SafetyState.safety_generation` (`uint64`, optional, default 0) and
+  `SafetyState.stop_kind` (`uint8`, optional, enum 0..5 with named constants).
+  The five stop terms are `HOLD`, `CANCEL`, `CONTROLLED`, `PROTECTIVE` and
+  `EMERGENCY`; `NONE` means no stop recorded. `stop_latched` is independent:
+  `HOLD`/`CANCEL` are non-latching, `PROTECTIVE`/`EMERGENCY` latch, and
+  `CONTROLLED` covers the software-stop path.
+- New canonical error code `LEASE_GENERATION_STALE` (lease category, HTTP 409).
+- Both message additions are optional in `schemas/messages.v1.schema.json`, so
+  old producers/fixtures remain valid for this minor version.
+
+The contract hash changes and consumers must re-pin. No tag is created by this
+change (Board release authority).
+
 ## [0.7.0] — 2026-12-02
 
 Additive IDL/schema release: `MotionCommand.kind` gains `SERVO`, a bounded
