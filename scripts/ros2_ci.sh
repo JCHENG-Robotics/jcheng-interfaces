@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Build and test jcheng-interfaces in the laptop ROS 2 Humble container.
+# Build and test jcheng-interfaces in the laptop ROS 2 Jazzy container.
 #
-# Mirrors the m2-contract CI job: ros:humble-ros-base, build only
+# Mirrors the m2-contract CI job: ros:jazzy-ros-base, build only
 # jcheng_interfaces, then the contract checks with pytest>=8 and
-# jsonschema>=4 (both from /opt/jcheng/venv, because Ubuntu 22.04's apt
-# versions are older than pyproject.toml requires).
+# jsonschema>=4. The local image may provide them in /opt/jcheng/venv (the
+# script activates it when present); CI installs the same pins with pip.
 #
-#   scripts/humble_ci.sh
+#   scripts/ros2_ci.sh
 #
 # The build runs in a disposable copy of the repository, so the host checkout
-# keeps no Humble build/install artifacts. CI remains the artifact authority.
+# keeps no ROS build/install artifacts. CI remains the artifact authority.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${IMAGE:-armpi-humble-moveit:latest}"
+IMAGE="${IMAGE:-ros:jazzy-ros-base}"
 
 usage() {
     sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
@@ -29,7 +29,7 @@ docker info >/dev/null 2>&1 || { echo "FAIL: cannot access the Docker daemon" >&
 
 inner=$(cat <<'INNER'
 set -e
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 
 rm -rf /tmp/repo
 cp -a /repo/. /tmp/repo/
@@ -39,7 +39,9 @@ cd /tmp/repo
 colcon build --base-paths ros2_ws/src --packages-select jcheng_interfaces \
     --event-handlers console_cohesion+
 source install/setup.bash
-source /opt/jcheng/venv/bin/activate
+if [ -f /opt/jcheng/venv/bin/activate ]; then
+    source /opt/jcheng/venv/bin/activate
+fi
 
 python3 tools/generate_manifest.py --check
 python3 tools/check_schemas.py

@@ -75,8 +75,8 @@ TypeScript 绑定仍按 M2.3 计划。
 
 ## 4. 依赖
 
-- ROS 2 Humble 或 Jazzy（CI 使用 Humble）
-- Python ≥ 3.10：`jsonschema`、`PyYAML`、`pytest`（仅测试）
+- Ubuntu 24.04 上的 ROS 2 Jazzy（2026-12-02 起的生态与 CI 基线）
+- Python ≥ 3.12：`jsonschema`、`PyYAML`、`pytest`（仅测试）
 - 无硬件、无设备、无运行时节点
 
 ## 5. 快速开始
@@ -91,7 +91,7 @@ python3 tools/check_schemas.py
 python3 tools/check_no_hardware.py
 
 # 构建 ROS 接口包
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --base-paths ros2_ws/src --packages-select jcheng_interfaces
 source install/setup.bash
 ros2 interface show jcheng_interfaces/msg/MotionCommand
