@@ -51,6 +51,8 @@
         "seq": {"type": "integer", "minimum": 0},
         "state": {"enum": ["DISARMED", "ARMED_IDLE", "MOTION_ACTIVE", "STOP_LATCHED", "FAULT"]},
         "stop_latched": {"type": "boolean"},
+        "safety_generation": {"type": "integer", "minimum": 0},
+        "stop_kind": {"enum": [0, 1, 2, 3, 4, 5]},
         "violation_codes": {"type": "array", "items": {"type": "string"}},
         "violations": {"type": "array", "items": {"type": "string"}},
         "config_hash": {"type": "string"},
@@ -70,6 +72,7 @@
         "mode": {"const": "exclusive"},
         "priority": {"type": "integer", "minimum": 0, "maximum": 255},
         "deadman_required": {"type": "boolean"},
+        "generation": {"type": "integer", "minimum": 0},
         "issued_at": {"type": "string", "format": "date-time"},
         "expires_at": {"type": "string", "format": "date-time"},
         "contract": {"$ref": "#/$defs/ContractVersion"}
