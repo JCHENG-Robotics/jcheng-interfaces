@@ -4,20 +4,21 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.6.0 is tagged (annotated `v0.6.0` → `29fc545`,
-> 2026-12-01); **v0.7.0 is unreleased**. The contract audit is signed, the
-> contract test suite passes in CI, and the signed `v0.2.0` tag is
+> Status: **Experimental** — v0.8.0 is tagged (annotated `v0.8.0` → `a88d261`,
+> 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The contract audit is signed,
+> the contract test suite passes in CI, and the signed `v0.2.0` tag is
 > GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
 > contract and robot-profile v2; v0.4.0 added the `intent_source` capability
 > class; v0.5.0 added the `SkillIntent` capability-plane message (PR #26)
 > after the skill-intent proposal (PR #25) and is tagged at `ffc2272`; v0.6.0
 > added the additive `robot-profile.v2` kind `ethernet_arm` for vendor
 > Ethernet realtime arms (ROKAE xCore AR5), which are neither CAN nor
-> EtherCAT. v0.7.0 adds the additive `MotionCommand.kind: SERVO`, a bounded
-> one-tick joint setpoint (not a raw servo/register command) that reuses the
-> `pose` profile; no tag is created until the Board release review.
-> `v0.4.0` was superseded before tagging. No runtime nodes, hardware access or
-> vendor dependencies.
+> EtherCAT. v0.7.0 added the additive `MotionCommand.kind: SERVO` (a bounded
+> one-tick joint setpoint, not a raw servo/register command, reusing the
+> `pose` profile) and the optional `ethernet_arm` `backend`
+> control-mode/impedance block. v0.8.0 adds the lease/safety generation and
+> classified stop kinds (R4 C1/C2). `v0.4.0` was superseded before tagging.
+> No runtime nodes, hardware access or vendor dependencies.
 > English canonical; the Chinese README is a translation.
 
 ## 1. Responsibility
@@ -51,7 +52,7 @@ therefore: **audit first, define second**.
 - [Version policy](docs/VERSIONING.md)
 - [Compatibility matrix](docs/COMPATIBILITY.md)
 
-## 3. v0.6 layout
+## 3. v0.8 layout
 
 ```text
 ros2_ws/src/jcheng_interfaces/    # 15 msg / 10 srv / 1 action
@@ -80,25 +81,41 @@ command; the reserved topic is `/jcheng/intent/skill` on domain 42
 land in the same change. v0.6.0 adds `ethernet_arm` to the `robot-profile.v2`
 `kind` enum for vendor Ethernet realtime arms (ROKAE xCore AR5); it requires
 `joints[].index`, the same cross-field rule as `can_arm` / `ethercat_arm`, and
-changes no existing profile.
+changes no existing profile. v0.7.0 adds `MotionCommand.kind: SERVO`, a bounded
+one-tick joint setpoint (not a raw bus-servo/register command) that reuses the
+`pose` profile and adds no fields, plus the optional `chains[].backend` block
+for `ethernet_arm` (`control_mode` `joint_position` / `joint_impedance` and a
+7-joint impedance block). The backend block is site truth from the commissioned
+configuration, not a motion authorization: the lease, measured start state,
+limits and `confirmed` gate still decide. v0.8.0 adds `ControlLease.generation`
+(`uint64`, optional, 0 = not enabled) and `SafetyState.safety_generation` plus
+`SafetyState.stop_kind` (`NONE` / `HOLD` / `CANCEL` / `CONTROLLED` /
+`PROTECTIVE` / `EMERGENCY`), with the new `LEASE_GENERATION_STALE` error code.
+A lease whose generation does not match the safety generation is stale, and a
+stop or reset invalidates every earlier lease. Old payloads without the new
+fields remain valid for one minor version.
 
 The IDL and ROS message set changed in v0.5.0 (14 → 15 msg); the srv and action
 sets are unchanged since v0.1 (15 msg / 10 srv / 1 action). The current
-contract hash is `sha256:60e9afd2…`; v0.3.0 changed it because the IDL and
+contract hash is `sha256:bbaf1edc…`; v0.3.0 changed it because the IDL and
 schemas changed, v0.4.0 because the capability-manifest schema is covered by
 the hash, v0.5.0 because `SkillIntent.msg` and its schema entry are covered,
-and v0.6.0 because the robot-profile v2 schema is covered too. Consumers
-pinned to an older hash must re-pin. TypeScript bindings are still planned for
-M2.3.
+v0.6.0 because the robot-profile v2 schema is covered, v0.7.0 because the IDL
+comment, messages schema and profile backend schema are covered, and v0.8.0
+because the lease/safety messages, messages schema and error-code registry are
+covered. Consumers pinned to an older hash must re-pin. TypeScript bindings are
+still planned for M2.3.
 
-The `v0.5.0` annotated tag was created at `ffc2272` (the `SkillIntent` commit)
-and the `v0.6.0` annotated tag at `29fc545` (the `ethernet_arm` commit). The
-v0.5.0 change enables no consumer by itself — the system `SkillIntake`, the
-domain-42 state and camera relays, and the learning node follow in their own
-repositories. On 2026-12-01 `jcheng-system`, `jcheng-studio`,
-`jcheng-applications` and `jcheng-teleop` re-pinned to v0.6.0;
-`jcheng-learning` remains on v0.5.0, and the older capability repositories
-(mobile, devices, scenarios, simulation) remain on v0.3.0.
+The `v0.5.0` annotated tag was created at `ffc2272` (the `SkillIntent` commit),
+`v0.6.0` at `29fc545` (the `ethernet_arm` commit), `v0.7.0` at `63e21a0`
+(`SERVO` plus the `ethernet_arm` backend) and `v0.8.0` at `a88d261` (the safety
+generation/stop kinds). The v0.5.0 change enables no consumer by itself — the
+system `SkillIntake`, the domain-42 state and camera relays, and the learning
+node follow in their own repositories. By 2026-12-02 `jcheng-system`,
+`jcheng-studio`, `jcheng-applications` and `jcheng-teleop` re-pinned to v0.8.0
+and the v0.8.0 hash; `jcheng-learning` remains on v0.5.0, and the older
+capability repositories (mobile, devices, scenarios, simulation) remain on
+v0.3.0.
 
 ## 4. Requirements
 
@@ -142,11 +159,13 @@ change; CI uses `--check` and rejects a stale manifest.
 
 | Claim | Status | Evidence |
 |---|---|---|
-| IDL / Schema / OpenAPI / error-code parity | Verified (L0–L1) | 26 contract tests; `contract-ci` |
-| Manifest and contract hash match the files | Verified (L0) | `interface_manifest.json`; `generate_manifest.py --check` |
+| IDL / Schema / OpenAPI / error-code parity | Verified (L0–L1) | 30 contract tests; `contract-ci` |
+| Manifest and contract hash match the files | Verified (L0) | `interface_manifest.json` (`sha256:bbaf1edc…`); `generate_manifest.py --check` |
 | No hardware primitives, no runtime nodes | Verified (L0) | `check_no_hardware.py`; repository gate |
 | robot-profile v2 and offline artifact contract | Verified (L0) | `tests/test_schemas.py`, `tests/test_offline_artifact_contract.py` |
 | `SkillIntent` message and JSON Schema definition | Verified (L0) | `ros2_ws/src/jcheng_interfaces/msg/SkillIntent.msg`; `tests/test_schemas.py`; manifest `sha256:d2185f40…` |
+| `SERVO` motion kind and `ethernet_arm` backend block | Verified (L0) | `msg/MotionCommand.msg`; `schemas/robot-profile.v2.schema.json`; `tests/fixtures/motion_command_servo.json`, `tests/fixtures/robot_profile_v2_ar5_impedance.json`; `tests/test_schemas.py` |
+| Lease/safety generation and stop kinds | Verified (L0) | `msg/ControlLease.msg`, `msg/SafetyState.msg`; `schemas/error-codes.v1.json`; `tests/test_schemas.py` |
 | TypeScript bindings | Not provided | Planned for M2.3 |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
