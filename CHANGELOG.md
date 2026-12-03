@@ -6,6 +6,12 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Fixed
+
+- `pyproject.toml` declared `0.2.0` while `VERSION`, `interface_manifest.json`
+  and CHANGELOG were at `0.8.0`. Reconciled to `0.8.0`; no IDL, schema or
+  contract hash changed. (REVR-01 version reconciliation)
+
 ## [0.8.0] — 2026-12-02
 
 Additive safety/lease contract release (roadmap R4, C1/C2). A control lease can
