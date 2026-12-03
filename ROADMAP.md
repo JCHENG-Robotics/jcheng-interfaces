@@ -3,7 +3,9 @@
 > Status: **v0.8.0** is tagged as of 2026-12-02. The `v0.8.0` annotated tag
 > exists at `a88d261`; `v0.7.0` is tagged at `63e21a0`; `v0.6.0` at `29fc545`;
 > `v0.5.0` at `ffc2272`; `v0.4.0` was superseded before tagging and has no tag.
-> The signed `v0.2.0` tag is GitHub-verified. `jcheng-system`, `jcheng-studio`,
+> The signed `v0.2.0` tag is GitHub-verified. On 2026-12-03 the `pyproject.toml`
+> version was reconciled from `0.2.0` to `0.8.0`, so all version sources agree
+> and no contract artifact changed. `jcheng-system`, `jcheng-studio`,
 > `jcheng-applications` and `jcheng-teleop` pin v0.8.0 (`>=0.8,<0.9`);
 > `jcheng-learning` remains on v0.5.0; the older capability repositories remain
 > on v0.3.0; cross-language bindings remain.
@@ -24,6 +26,7 @@
 | Skill-intent surface proposal | Proposal merged (2026-11-30) | `docs/proposals/skill-intent-surface.md` (PR #25); message landed in PR #26 |
 | Offline artifact contract v1 | Accepted (2026-11-28) | `docs/proposals/offline-artifact-contract-v1.md`; `tests/test_offline_artifact_contract.py` |
 | Contract hash and manifest | Complete | `interface_manifest.json` (`sha256:bbaf1edc…`, v0.8.0) |
+| Version-source reconciliation | Complete (2026-12-03) | `VERSION`, `pyproject.toml`, `interface_manifest.json` and CHANGELOG all at `0.8.0`; `scripts/check_repo_gate.sh` |
 | Contract CI | Complete | `.github/workflows/ci.yml` (`contract-ci`) |
 | TypeScript bindings | Not started | — |
 | Consumer adoption | In progress | `jcheng-system`, `jcheng-studio`, `jcheng-applications` and `jcheng-teleop` pin v0.8.0 (`>=0.8,<0.9`) and the v0.8.0 hash; learning is on `>=0.5,<0.6`; mobile, devices, scenarios and simulation remain on `>=0.3,<0.4`; perception has a recorded runtime waiver |

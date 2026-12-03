@@ -4,10 +4,13 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — v0.8.0 is tagged (annotated `v0.8.0` → `a88d261`,
-> 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The contract audit is signed,
-> the contract test suite passes in CI, and the signed `v0.2.0` tag is
-> GitHub-verified. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
+> Status: **Experimental** — as of 2026-12-03, v0.8.0 is tagged (annotated
+> `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
+> contract audit is signed, the contract test suite passes in CI, and the
+> signed `v0.2.0` tag is GitHub-verified. The package `pyproject.toml` version
+> was reconciled from `0.2.0` to `0.8.0` on 2026-12-03 so every version source
+> (`VERSION`, `pyproject.toml`, `interface_manifest.json`, CHANGELOG) now
+> agrees; no IDL, schema or contract hash changed. v0.3.0 (annotated tag, 2026-11-28) added the multi-chain
 > contract and robot-profile v2; v0.4.0 added the `intent_source` capability
 > class; v0.5.0 added the `SkillIntent` capability-plane message (PR #26)
 > after the skill-intent proposal (PR #25) and is tagged at `ffc2272`; v0.6.0
@@ -166,6 +169,7 @@ change; CI uses `--check` and rejects a stale manifest.
 | `SkillIntent` message and JSON Schema definition | Verified (L0) | `ros2_ws/src/jcheng_interfaces/msg/SkillIntent.msg`; `tests/test_schemas.py`; manifest `sha256:d2185f40…` |
 | `SERVO` motion kind and `ethernet_arm` backend block | Verified (L0) | `msg/MotionCommand.msg`; `schemas/robot-profile.v2.schema.json`; `tests/fixtures/motion_command_servo.json`, `tests/fixtures/robot_profile_v2_ar5_impedance.json`; `tests/test_schemas.py` |
 | Lease/safety generation and stop kinds | Verified (L0) | `msg/ControlLease.msg`, `msg/SafetyState.msg`; `schemas/error-codes.v1.json`; `tests/test_schemas.py` |
+| Version sources agree at 0.8.0 | Verified (L0) | `VERSION`, `pyproject.toml`, `interface_manifest.json`, `CHANGELOG.md` (reconciled 2026-12-03; `scripts/check_repo_gate.sh`) |
 | TypeScript bindings | Not provided | Planned for M2.3 |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md).
