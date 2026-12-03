@@ -4,9 +4,12 @@
 
 JCHENG Robotics 的统一接口契约仓库。
 
-> 状态：**实验性** — v0.8.0 已打附注标签（`v0.8.0` → `a88d261`，2026-12-02）；
-> `v0.7.0` 打标签于 `63e21a0`。契约审计已签字；契约测试通过 CI；签名标签
-> `v0.2.0` 已通过 GitHub 验证；v0.3.0（附注标签，2026-11-28）增加多链契约与
+> 状态：**实验性** — 截至 2026-12-03，v0.8.0 已打附注标签（`v0.8.0` →
+> `a88d261`，2026-12-02）；`v0.7.0` 打标签于 `63e21a0`。契约审计已签字；
+> 契约测试通过 CI；签名标签 `v0.2.0` 已通过 GitHub 验证。2026-12-03 将
+> `pyproject.toml` 的版本从 `0.2.0` 对齐到 `0.8.0`，`VERSION`、
+> `pyproject.toml`、`interface_manifest.json` 与 CHANGELOG 四个版本源现已一致，
+> 未改动 IDL、schema 或契约哈希；v0.3.0（附注标签，2026-11-28）增加多链契约与
 > robot-profile v2；v0.4.0 增加 `intent_source` 能力类；v0.5.0 在 skill-intent
 > 提案（PR #25）之后增加 `SkillIntent` 能力面消息（PR #26），并在 `ffc2272`
 > 打标签；v0.6.0 增加 `robot-profile.v2` 的 `ethernet_arm` kind，用于厂商以太网
@@ -133,6 +136,7 @@ ros2 interface show jcheng_interfaces/msg/MotionCommand
 | robot-profile v2 与离线产物契约 | 已验证（L0） | `tests/test_schemas.py`、`tests/test_offline_artifact_contract.py` |
 | `SERVO` 运动类型与 `ethernet_arm` backend 块 | 已验证（L0） | `msg/MotionCommand.msg`；`schemas/robot-profile.v2.schema.json`；`tests/test_schemas.py` |
 | 租约/安全代次与停止类型 | 已验证（L0） | `msg/ControlLease.msg`、`msg/SafetyState.msg`；`schemas/error-codes.v1.json`；`tests/test_schemas.py` |
+| 版本源一致于 0.8.0 | 已验证（L0） | `VERSION`、`pyproject.toml`、`interface_manifest.json`、`CHANGELOG.md`（2026-12-03 对齐；`scripts/check_repo_gate.sh`） |
 | TypeScript 绑定 | 未提供 | 计划在 M2.3 |
 
 完整报告：[ACCEPTANCE.md](ACCEPTANCE.md)。

@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-interfaces
 
-> Status: **pass** as of 2026-12-02 for the L0/L1 contract gates at v0.8.0
+> Status: **pass** as of 2026-12-03 for the L0/L1 contract gates at v0.8.0
 > (annotated tag `v0.8.0` → `a88d261`; `v0.7.0` → `63e21a0`). The last
 > GitHub-verified tag remains `v0.2.0`; `v0.4.0` was superseded before tagging.
 >
@@ -27,6 +27,7 @@
 | No hardware primitives | `python3 tools/check_no_hardware.py` | L0 | pass | `tools/check_no_hardware.py` |
 | Contract tests | `python3 -m pytest -q` | L1 | pass (30 tests) | `tests/`; local run 2026-12-02 |
 | VERSION / package.xml agreement | `scripts/check_repo_gate.sh` | L0 | pass (0.8.0) | `VERSION`; `ros2_ws/src/jcheng_interfaces/package.xml` |
+| Version sources agree | `grep -E '^version' pyproject.toml`; `cat VERSION` | L0 | pass (0.8.0, reconciled 2026-12-03) | `VERSION`, `pyproject.toml`, `interface_manifest.json`, `CHANGELOG.md` |
 | ROS interface build | `colcon build --packages-select jcheng_interfaces` | L0 | pass | `contract-ci` (Humble) |
 | Interface smoke | `ros2 interface show jcheng_interfaces/msg/MotionCommand` | L0 | pass | `contract-ci` |
 | Organization contract-check | `reusable-contract-check.yml@v1` | L0–L1 | pass | `contract-ci` (`org-contract-check`) |
@@ -56,6 +57,7 @@
 | Old payloads remain valid without the new optional fields | L0 | `tests/fixtures/control_lease.json`, `tests/fixtures/safety_state.json`; `schemas/messages.v1.schema.json` |
 | Offline artifact contract golden vectors pass | L0 | `tests/test_offline_artifact_contract.py` (4 tests) |
 | The audit was signed before the IDL was defined | L0 | `docs/CONTRACT_AUDIT.md` |
+| The `pyproject.toml` version matches `VERSION` and the manifest at 0.8.0 | L0 | `pyproject.toml`; `VERSION`; `interface_manifest.json` (reconciled 2026-12-03) |
 
 ## 3. Not verified
 
