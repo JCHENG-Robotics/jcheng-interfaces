@@ -122,8 +122,8 @@ v0.3.0.
 
 ## 4. Requirements
 
-- ROS 2 Humble or Jazzy (CI uses Humble).
-- Python ≥ 3.10 with `jsonschema`, `PyYAML` and `pytest` for the test layer.
+- ROS 2 Jazzy on Ubuntu 24.04 (ecosystem and CI baseline since 2026-12-02).
+- Python ≥ 3.12 with `jsonschema`, `PyYAML` and `pytest` for the test layer.
 - No hardware, devices or runtime nodes.
 
 ## 5. Quick start
@@ -138,7 +138,7 @@ python3 tools/check_schemas.py
 python3 tools/check_no_hardware.py
 
 # Build the ROS interface package
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 colcon build --base-paths ros2_ws/src --packages-select jcheng_interfaces
 source install/setup.bash
 ros2 interface show jcheng_interfaces/msg/MotionCommand
