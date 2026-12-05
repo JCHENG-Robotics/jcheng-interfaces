@@ -4,7 +4,7 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — as of 2026-12-03, v0.8.0 is tagged (annotated
+> Status: **Experimental** — as of 2026-12-06, v0.8.0 is tagged (annotated
 > `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
 > contract audit is signed, the contract test suite passes in CI, and the
 > signed `v0.2.0` tag is GitHub-verified. The package `pyproject.toml` version
@@ -21,6 +21,8 @@ The canonical contract repository for JCHENG Robotics.
 > `pose` profile) and the optional `ethernet_arm` `backend`
 > control-mode/impedance block. v0.8.0 adds the lease/safety generation and
 > classified stop kinds (R4 C1/C2). `v0.4.0` was superseded before tagging.
+> Contract CI moved to Jazzy/Ubuntu 24.04 with Python 3.12 on 2026-12-05 and the
+> Humble image was retired; the contract hash is unchanged.
 > No runtime nodes, hardware access or vendor dependencies.
 > English canonical; the Chinese README is a translation.
 
@@ -170,6 +172,7 @@ change; CI uses `--check` and rejects a stale manifest.
 | `SERVO` motion kind and `ethernet_arm` backend block | Verified (L0) | `msg/MotionCommand.msg`; `schemas/robot-profile.v2.schema.json`; `tests/fixtures/motion_command_servo.json`, `tests/fixtures/robot_profile_v2_ar5_impedance.json`; `tests/test_schemas.py` |
 | Lease/safety generation and stop kinds | Verified (L0) | `msg/ControlLease.msg`, `msg/SafetyState.msg`; `schemas/error-codes.v1.json`; `tests/test_schemas.py` |
 | Version sources agree at 0.8.0 | Verified (L0) | `VERSION`, `pyproject.toml`, `interface_manifest.json`, `CHANGELOG.md` (reconciled 2026-12-03; `scripts/check_repo_gate.sh`) |
+| Contract CI on Jazzy/Ubuntu 24.04/Python 3.12 | Verified (L0) | `.github/workflows/ci.yml` (`contract-ci`); `scripts/ros2_ci.sh`; hash `sha256:bbaf1edc…` unchanged |
 | TypeScript bindings | Not provided | Planned for M2.3 |
 
 Full report: [ACCEPTANCE.md](ACCEPTANCE.md).

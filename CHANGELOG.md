@@ -6,6 +6,14 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Changed
+
+- Contract CI moved to Jazzy (2026-12-05): `contract-ci` builds and checks the
+  package in `ros:jazzy-ros-base` on Ubuntu 24.04 with Python 3.12, and the
+  Humble image is retired. `scripts/humble_ci.sh` is renamed to `ros2_ci.sh`
+  and the local wrapper points at the Jazzy image. The contract hash is
+  unchanged (`sha256:bbaf1edc…`); no IDL, schema or manifest byte changed.
+
 ### Fixed
 
 - `pyproject.toml` declared `0.2.0` while `VERSION`, `interface_manifest.json`
