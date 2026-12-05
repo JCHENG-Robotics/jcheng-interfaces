@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-interfaces
 
-> Status: **pass** as of 2026-12-03 for the L0/L1 contract gates at v0.8.0
+> Status: **pass** as of 2026-12-06 for the L0/L1 contract gates at v0.8.0
 > (annotated tag `v0.8.0` → `a88d261`; `v0.7.0` → `63e21a0`). The last
 > GitHub-verified tag remains `v0.2.0`; `v0.4.0` was superseded before tagging.
 >
@@ -28,7 +28,7 @@
 | Contract tests | `python3 -m pytest -q` | L1 | pass (30 tests) | `tests/`; local run 2026-12-02 |
 | VERSION / package.xml agreement | `scripts/check_repo_gate.sh` | L0 | pass (0.8.0) | `VERSION`; `ros2_ws/src/jcheng_interfaces/package.xml` |
 | Version sources agree | `grep -E '^version' pyproject.toml`; `cat VERSION` | L0 | pass (0.8.0, reconciled 2026-12-03) | `VERSION`, `pyproject.toml`, `interface_manifest.json`, `CHANGELOG.md` |
-| ROS interface build | `colcon build --packages-select jcheng_interfaces` | L0 | pass | `contract-ci` (Humble) |
+| ROS interface build | `colcon build --packages-select jcheng_interfaces` | L0 | pass | `contract-ci` (`ros:jazzy-ros-base`, Ubuntu 24.04, Python 3.12; Humble image retired 2026-12-05) |
 | Interface smoke | `ros2 interface show jcheng_interfaces/msg/MotionCommand` | L0 | pass | `contract-ci` |
 | Organization contract-check | `reusable-contract-check.yml@v1` | L0–L1 | pass | `contract-ci` (`org-contract-check`) |
 | Organization security baseline | `reusable-security.yml@v1` | L0 | pass | `contract-ci` (`org-security`) |
@@ -40,6 +40,7 @@
 | 15 msg / 10 srv / 1 action are defined and build | L0 | `ros2_ws/src/jcheng_interfaces/`; `interface_manifest.json` |
 | IDL, JSON Schema, OpenAPI and error codes agree | L0–L1 | `tests/test_idl_parity.py`, `test_schemas.py`, `test_openapi.py` |
 | The contract hash is reproducible from the files | L0 | `tests/test_manifest.py`; `generate_manifest.py --check` |
+| Contract CI runs on Jazzy/Ubuntu 24.04 with Python 3.12 | L0 | `.github/workflows/ci.yml`; `scripts/ros2_ci.sh`; contract hash unchanged (`sha256:bbaf1edc…`) |
 | The contract exposes no hardware primitives | L0 | `tests/test_no_hardware.py` |
 | The v0.1.0 tag is signed and verified | L0 | `v0.1.0` tag on GitHub (`verified=true`) |
 | The signed v0.2.0 tag is GitHub-verified | L0 | `v0.2.0` tag; `docs/CONTRACT_AUDIT.md` |
