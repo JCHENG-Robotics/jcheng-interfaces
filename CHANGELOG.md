@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Owner decision package for the skill consumer contract
+  (`docs/proposals/skill-consumer-contract-v1-decision-package.md`, 2026-12-06):
+  recommendation, technical audit, skills v1 compatibility audit, migration,
+  acceptance tests, risks and rollback. Docs-only; the contract remains a
+  proposal.
 - Review dossier
   `docs/proposals/skill-consumer-contract-v1-review.md` (2026-12-06) for the
   skill consumer contract: per-postcondition results, trusted observation
