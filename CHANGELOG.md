@@ -26,6 +26,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Changed
 
+- Skill consumer contract draft revision (2026-12-06): the four review
+  conditions are implemented in the draft — extra postcondition rejection,
+  normative consumer freshness, `evidence.sha256` required for hardware
+  evidence, and a `run_id` mismatch vector. The draft schema gains the
+  hardware-evidence rule; the proposal gains the normative text. Still a
+  proposal: no manifest, contract hash, tag or consumer change.
 - Contract CI moved to Jazzy (2026-12-05): `contract-ci` builds and checks the
   package in `ros:jazzy-ros-base` on Ubuntu 24.04 with Python 3.12, and the
   Humble image is retired. `scripts/humble_ci.sh` is renamed to `ros2_ci.sh`

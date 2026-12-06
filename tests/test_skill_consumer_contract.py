@@ -74,11 +74,27 @@ def _consumer_check(document: dict) -> str | None:
         return "provider evidence_class does not match the result evidence class"
     if document["auto_retry"] is not False:
         return "auto_retry must be false"
+    required = REQUIRED_POSTCONDITIONS.get(document["skill"]["id"])
+    if required is None:
+        return "no required postconditions known for the skill"
+    got = {item["id"]: item for item in document["postcondition_results"]}
+    extra = sorted(set(got) - set(required))
+    if extra:
+        return f"unexpected postcondition {extra[0]}"
+    if (
+        document["evidence"]["class"] == "hardware"
+        and "sha256" not in document["evidence"]
+    ):
+        return "hardware evidence requires sha256"
+    for postcondition_id, item in got.items():
+        evidence = item["evidence"]
+        if (
+            isinstance(evidence, dict)
+            and evidence.get("class") == "hardware"
+            and "sha256" not in evidence
+        ):
+            return f"postcondition {postcondition_id} hardware evidence requires sha256"
     if document["status"] == "succeeded":
-        required = REQUIRED_POSTCONDITIONS.get(document["skill"]["id"])
-        if required is None:
-            return "no required postconditions known for the skill"
-        got = {item["id"]: item for item in document["postcondition_results"]}
         if document["claim_scope"] == "action":
             if document["skill"]["id"] not in ACTION_SKILLS:
                 return "an action claim on a measurement-only skill"

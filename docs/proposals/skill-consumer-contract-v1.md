@@ -168,6 +168,12 @@ clocks are comparable; when they are not, the consumer must use the
 missing `source_stamp` or `generation` is invalid. The current skills invocation
 lets the caller assert `age_ms`; this proposal removes that trust.
 
+Schema validation is necessary but not sufficient: the consumer must recompute
+the age from the stamps, reject `received_stamp < source_stamp`, and reject a
+caller-supplied `age_ms` that disagrees with the stamps. The draft schema leaves
+those inequalities to the consumer because JSON Schema cannot express clock
+domain comparability.
+
 ### 6.3 Claim scope and postconditions
 
 `claim_scope` is mandatory:
@@ -184,7 +190,8 @@ lets the caller assert `age_ms`; this proposal removes that trust.
 `postcondition_results` maps each definition postcondition ID to a status
 (`verified`, `not_verified`, `unknown`, `not_assessed`, `simulated`) and an
 evidence reference. A result must not introduce a postcondition that the skill
-definition does not declare. For `claim_scope: action`, every required
+definition does not declare; an unknown or extra ID is a rejection. The consumer
+must check the resolved definition's required set, not only the JSON Schema. For `claim_scope: action`, every required
 postcondition must be present and verified for `succeeded`; for
 `claim_scope: measurement`, the measurement postcondition is the one that
 matters.
@@ -226,7 +233,9 @@ consumer must reject a result whose evidence class is stronger than the run:
 A hardware run must not contain a mock or replay result; a mock run must not
 contain a hardware result. A provider may compute an offline measurement from
 hardware data; that result is labelled `hardware` because its observation is
-hardware. A mixed run is a consumer error, not a warning.
+hardware. A mixed run is a consumer error, not a warning. A hardware result and
+every postcondition evidence reference with `class: hardware` must carry
+`sha256`; a hardware claim without a hash is rejected.
 
 ### 6.6 Replay
 
@@ -309,7 +318,9 @@ The proposal includes:
 The vectors cover: a measurement result, an action result with two
 postconditions, a replay, an unknown, a cancelled result, a mock result, a
 stale/missing observation, a provider/binding mismatch, an action success from
-a measurement, a mock action success and a mixed-evidence run.
+a measurement, a mock action success, a mixed-evidence run, an extra
+postcondition, a hardware evidence reference without a hash and a run-id
+mismatch.
 
 ## 10. Rollout and acceptance criteria
 
