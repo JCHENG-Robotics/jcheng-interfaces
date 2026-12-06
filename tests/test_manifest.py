@@ -27,6 +27,16 @@ def test_manifest_is_current(root: Path) -> None:
     assert check_manifest(root) == []
 
 
+def test_package_version_matches_the_version_file(root: Path) -> None:
+    # RSH-07: three version identities are allowed to differ in value, but the
+    # package release version must equal VERSION and the release tag.
+    from jcheng_contracts.version import CONTRACT_VERSION, PACKAGE_VERSION
+
+    assert PACKAGE_VERSION == (root / "VERSION").read_text(encoding="utf-8").strip()
+    # The protocol contract version is a separate, stable identity.
+    assert CONTRACT_VERSION == (0, 1, 0)
+
+
 def test_contract_hash_is_stable(root: Path) -> None:
     assert contract_hash(root) == contract_hash(root)
     assert contract_hash(root) == build_manifest(root)["contract_hash"]
