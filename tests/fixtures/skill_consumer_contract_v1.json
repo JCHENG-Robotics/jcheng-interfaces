@@ -1,0 +1,1145 @@
+{
+  "contract": "jcheng.skill-consumer.v1",
+  "contract_version": "1.0.0",
+  "invalid": [
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "invalid mock success",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "simulated",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "invalid",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          },
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "invalid",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_established",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "mock action success is simulated",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "expected": "evidence.class",
+      "name": "mock_as_succeeded",
+      "schema_valid": false
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "historical",
+        "document_type": "result",
+        "evidence": {
+          "class": "replay",
+          "note": "historical read; no execution",
+          "simulated": false,
+          "source": "replay.recorded"
+        },
+        "execution": "not_attempted",
+        "failure": null,
+        "invocation_id": "inv.pick.replay.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "replay",
+              "note": "historical close travel",
+              "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "simulated": false,
+              "source": "replay.recorded"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "replay",
+          "id": "replay.recorded",
+          "kind": "replay",
+          "version": "0.1.0"
+        },
+        "reason": "replayed record; not a new execution",
+        "replay": {
+          "dataset_id": "gen1.replay.20261206",
+          "note": "one supervised trial",
+          "record_id": "rec.pick.good-grasp-20261201",
+          "record_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "recorded_execution": "completed",
+          "recorded_failure": null,
+          "recorded_physical": "verified",
+          "recorded_status": "succeeded",
+          "source_commit": "3a23816a49d8852740d7be1b80fbca63cd69709b",
+          "source_path": "deploy/piper-cell/evidence/20261201_pick_place/README.md",
+          "source_repo": "jcheng-system"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "expected": "claim_scope",
+      "name": "replay_as_succeeded",
+      "schema_valid": false
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock invocation",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "unknown",
+        "failure": {
+          "code": "execution_unknown",
+          "message": "no terminal outcome",
+          "stage": "execution"
+        },
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "unknown",
+        "postcondition_results": [
+          {
+            "evidence": null,
+            "id": "grasp_closed",
+            "status": "unknown"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "mock returned unknown",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "unknown"
+      },
+      "expected": "manual_recovery_required",
+      "name": "unknown_without_recovery",
+      "schema_valid": false
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock invocation",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "completed",
+        "failure": {
+          "code": "binding_unsupported",
+          "message": "binding missing",
+          "stage": "capability"
+        },
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "not_assessed",
+        "postcondition_results": [
+          {
+            "evidence": null,
+            "id": "grasp_closed",
+            "status": "not_assessed"
+          },
+          {
+            "evidence": null,
+            "id": "grasp_established",
+            "status": "not_assessed"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "cancelled before execution",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "rejected"
+      },
+      "expected": "execution",
+      "name": "rejected_with_completed_execution",
+      "schema_valid": false
+    },
+    {
+      "document": {
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "cancellation": {
+          "requested": false,
+          "supported": true
+        },
+        "document_type": "invocation",
+        "execution_context": {
+          "evidence_class": "mock",
+          "run_id": "run.reagent.0001"
+        },
+        "idempotency_key": "manipulation.pick|run.reagent.0001|inv.pick.0001",
+        "inputs": {
+          "grasp_width_m": {
+            "type": "scalar",
+            "unit": "m",
+            "value": 0.086
+          },
+          "target": {
+            "frame": "cell",
+            "type": "pose",
+            "unit": "m",
+            "value": {
+              "qw": 1.0,
+              "qx": 0.0,
+              "qy": 0.0,
+              "qz": 0.0,
+              "x": 0.2094,
+              "y": 0.1288,
+              "z": 0.017
+            }
+          }
+        },
+        "invocation_id": "inv.pick.0001",
+        "observation": {
+          "generation": 42,
+          "max_age_ms": 500,
+          "received_stamp": 1796478499.05,
+          "source": "jcheng-perception scene_state",
+          "source_stamp": 1796478499.0,
+          "valid": false
+        },
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "timeout_ms": 60000
+      },
+      "expected": "valid",
+      "name": "stale_observation",
+      "schema_valid": false
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "hardware",
+          "note": "supervised hardware result",
+          "simulated": false,
+          "source": "provider.hardware.piper"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "close only",
+              "sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "simulated": false,
+              "source": "provider.hardware.piper"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "hardware",
+          "id": "provider.hardware.piper",
+          "kind": "traditional",
+          "version": "0.1.0"
+        },
+        "reason": "grasp established and retained",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "expected": "grasp_established",
+      "name": "action_success_missing_retention",
+      "schema_valid": true
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "hardware",
+          "note": "hardware result",
+          "simulated": false,
+          "source": "provider.hardware.piper"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "close",
+              "simulated": false,
+              "source": "provider.hardware.piper"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          },
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "retained",
+              "simulated": false,
+              "source": "operator"
+            },
+            "id": "grasp_established",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "provider says mock but the evidence claims hardware",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "expected": "provider",
+      "name": "provider_evidence_mismatch",
+      "schema_valid": true
+    }
+  ],
+  "pairs": [
+    {
+      "expected": "evidence_class",
+      "invocation": {
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "cancellation": {
+          "requested": false,
+          "supported": true
+        },
+        "document_type": "invocation",
+        "execution_context": {
+          "evidence_class": "hardware",
+          "run_id": "run.reagent.0001"
+        },
+        "idempotency_key": "manipulation.pick|run.reagent.0001|inv.pick.0001",
+        "inputs": {
+          "grasp_width_m": {
+            "type": "scalar",
+            "unit": "m",
+            "value": 0.086
+          },
+          "target": {
+            "frame": "cell",
+            "type": "pose",
+            "unit": "m",
+            "value": {
+              "qw": 1.0,
+              "qx": 0.0,
+              "qy": 0.0,
+              "qz": 0.0,
+              "x": 0.2094,
+              "y": 0.1288,
+              "z": 0.017
+            }
+          }
+        },
+        "invocation_id": "inv.pick.0001",
+        "observation": {
+          "generation": 42,
+          "max_age_ms": 500,
+          "received_stamp": 1796478499.05,
+          "source": "jcheng-perception scene_state",
+          "source_stamp": 1796478499.0,
+          "valid": true
+        },
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "timeout_ms": 60000
+      },
+      "name": "mixed_evidence_run",
+      "result": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock fixture; no device",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "simulated",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "simulated close",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_closed",
+            "status": "simulated"
+          },
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "simulated retention",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_established",
+            "status": "simulated"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "mock action success is simulated",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "simulated_success"
+      }
+    }
+  ],
+  "schema": "docs/proposals/skill-consumer-contract-v1.schema.json",
+  "valid": [
+    {
+      "document": {
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "cancellation": {
+          "requested": false,
+          "supported": true
+        },
+        "document_type": "invocation",
+        "execution_context": {
+          "evidence_class": "mock",
+          "run_id": "run.reagent.0001"
+        },
+        "idempotency_key": "manipulation.pick|run.reagent.0001|inv.pick.0001",
+        "inputs": {
+          "grasp_width_m": {
+            "type": "scalar",
+            "unit": "m",
+            "value": 0.086
+          },
+          "target": {
+            "frame": "cell",
+            "type": "pose",
+            "unit": "m",
+            "value": {
+              "qw": 1.0,
+              "qx": 0.0,
+              "qy": 0.0,
+              "qz": 0.0,
+              "x": 0.2094,
+              "y": 0.1288,
+              "z": 0.017
+            }
+          }
+        },
+        "invocation_id": "inv.pick.0001",
+        "observation": {
+          "generation": 42,
+          "max_age_ms": 500,
+          "received_stamp": 1796478499.05,
+          "source": "jcheng-perception scene_state",
+          "source_stamp": 1796478499.0,
+          "valid": true
+        },
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "timeout_ms": 60000
+      },
+      "name": "invocation.pick"
+    },
+    {
+      "document": {
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "cancellation": {
+          "requested": false,
+          "supported": true
+        },
+        "document_type": "invocation",
+        "execution_context": {
+          "evidence_class": "offline",
+          "run_id": "run.reagent.0001"
+        },
+        "idempotency_key": "precision.align|run.reagent.0001|inv.align.0001",
+        "inputs": {
+          "point_source": {
+            "type": "enum",
+            "unit": "enum",
+            "value": "operator_annotation"
+          },
+          "position_tolerance_m": {
+            "type": "scalar",
+            "unit": "m",
+            "value": 0.002
+          },
+          "slot_points": {
+            "frame": "cell",
+            "type": "pose_list",
+            "unit": "m",
+            "value": [
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              }
+            ]
+          },
+          "tray_points": {
+            "frame": "cell",
+            "type": "pose_list",
+            "unit": "m",
+            "value": [
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              },
+              {
+                "qw": 1.0,
+                "qx": 0.0,
+                "qy": 0.0,
+                "qz": 0.0,
+                "x": 0.2094,
+                "y": 0.1288,
+                "z": 0.017
+              }
+            ]
+          },
+          "yaw_tolerance_rad": {
+            "type": "scalar",
+            "unit": "rad",
+            "value": 0.01
+          }
+        },
+        "invocation_id": "inv.align.0001",
+        "observation": {
+          "generation": 42,
+          "max_age_ms": 500,
+          "received_stamp": 1796478499.05,
+          "source": "jcheng-perception scene_state",
+          "source_stamp": 1796478499.0,
+          "valid": true
+        },
+        "provider": {
+          "evidence_class": "offline",
+          "id": "traditional.geometric",
+          "kind": "traditional",
+          "version": "0.1.0"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "precision.align",
+          "version": "0.2.0"
+        },
+        "timeout_ms": 60000
+      },
+      "name": "invocation.align"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "measurement",
+        "document_type": "result",
+        "evidence": {
+          "class": "offline",
+          "note": "offline measurement; no motion",
+          "simulated": false,
+          "source": "traditional.geometric"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.align.0001",
+        "manual_recovery_required": false,
+        "outputs": {
+          "residual_max_m": 0.001
+        },
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "offline",
+              "note": "rigid fit from operator annotation",
+              "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "simulated": false,
+              "source": "traditional.geometric"
+            },
+            "id": "alignment_measured",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "offline",
+          "id": "traditional.geometric",
+          "kind": "traditional",
+          "version": "0.1.0"
+        },
+        "reason": "alignment residual inside tolerance",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "precision.align",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "name": "result.measurement.align"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "hardware",
+          "note": "supervised hardware result",
+          "simulated": false,
+          "source": "provider.hardware.piper"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "0x2A8 close travel 58.1 mm",
+              "sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "simulated": false,
+              "source": "provider.hardware.piper"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          },
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "operator confirmed retention after lift",
+              "sha256": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "simulated": false,
+              "source": "operator"
+            },
+            "id": "grasp_established",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "hardware",
+          "id": "provider.hardware.piper",
+          "kind": "traditional",
+          "version": "0.1.0"
+        },
+        "reason": "grasp established and retained",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "succeeded"
+      },
+      "name": "result.action.pick"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "historical",
+        "document_type": "result",
+        "evidence": {
+          "class": "replay",
+          "note": "historical read; no execution",
+          "simulated": false,
+          "source": "replay.recorded"
+        },
+        "execution": "not_attempted",
+        "failure": null,
+        "invocation_id": "inv.pick.replay.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "replay",
+              "note": "historical close travel",
+              "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "simulated": false,
+              "source": "replay.recorded"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          }
+        ],
+        "provider": {
+          "evidence_class": "replay",
+          "id": "replay.recorded",
+          "kind": "replay",
+          "version": "0.1.0"
+        },
+        "reason": "replayed record; not a new execution",
+        "replay": {
+          "dataset_id": "gen1.replay.20261206",
+          "note": "one supervised trial",
+          "record_id": "rec.pick.good-grasp-20261201",
+          "record_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "recorded_execution": "completed",
+          "recorded_failure": null,
+          "recorded_physical": "verified",
+          "recorded_status": "succeeded",
+          "source_commit": "3a23816a49d8852740d7be1b80fbca63cd69709b",
+          "source_path": "deploy/piper-cell/evidence/20261201_pick_place/README.md",
+          "source_repo": "jcheng-system"
+        },
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "replayed"
+      },
+      "name": "result.replay.pick"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock invocation",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "unknown",
+        "failure": {
+          "code": "execution_unknown",
+          "message": "no terminal outcome",
+          "stage": "execution"
+        },
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": true,
+        "outputs": {},
+        "physical": "unknown",
+        "postcondition_results": [
+          {
+            "evidence": null,
+            "id": "grasp_closed",
+            "status": "unknown"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "mock returned unknown",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "unknown"
+      },
+      "name": "result.unknown.pick"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock fixture; no device",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "completed",
+        "failure": null,
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "simulated",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "simulated close",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_closed",
+            "status": "simulated"
+          },
+          {
+            "evidence": {
+              "class": "mock",
+              "note": "simulated retention",
+              "simulated": true,
+              "source": "mock.geometric"
+            },
+            "id": "grasp_established",
+            "status": "simulated"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "mock action success is simulated",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "simulated_success"
+      },
+      "name": "result.mock.pick"
+    },
+    {
+      "document": {
+        "auto_retry": false,
+        "binding": {
+          "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "id": "binding.mock.piper6",
+          "profile_id": "mock.embodiment.piper6",
+          "profile_version": "0.1.0"
+        },
+        "claim_scope": "action",
+        "document_type": "result",
+        "evidence": {
+          "class": "mock",
+          "note": "mock invocation",
+          "simulated": true,
+          "source": "mock.geometric"
+        },
+        "execution": "not_attempted",
+        "failure": {
+          "code": "cancelled_by_operator",
+          "message": "operator cancelled before execution",
+          "stage": "cancel"
+        },
+        "invocation_id": "inv.pick.0001",
+        "manual_recovery_required": false,
+        "outputs": {},
+        "physical": "not_assessed",
+        "postcondition_results": [
+          {
+            "evidence": null,
+            "id": "grasp_closed",
+            "status": "not_assessed"
+          },
+          {
+            "evidence": null,
+            "id": "grasp_established",
+            "status": "not_assessed"
+          }
+        ],
+        "provider": {
+          "evidence_class": "mock",
+          "id": "mock.geometric",
+          "kind": "mock",
+          "version": "0.2.0"
+        },
+        "reason": "cancelled before execution",
+        "run_id": "run.reagent.0001",
+        "schema_version": "jcheng.skill-consumer.v1",
+        "skill": {
+          "id": "manipulation.pick",
+          "version": "0.2.0"
+        },
+        "status": "cancelled"
+      },
+      "name": "result.cancelled.pick"
+    }
+  ]
+}

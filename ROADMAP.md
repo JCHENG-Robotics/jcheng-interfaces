@@ -27,6 +27,7 @@
 | v0.8.0 lease/safety generation and stop kinds | Complete, tagged (2026-12-02) | Annotated tag `v0.8.0` → `a88d261`; `ControlLease.generation`, `SafetyState.safety_generation`/`stop_kind`, `LEASE_GENERATION_STALE`; manifest `sha256:bbaf1edc…` |
 | Skill-intent surface proposal | Proposal merged (2026-11-30) | `docs/proposals/skill-intent-surface.md` (PR #25); message landed in PR #26 |
 | Offline artifact contract v1 | Accepted (2026-11-28) | `docs/proposals/offline-artifact-contract-v1.md`; `tests/test_offline_artifact_contract.py` |
+| Skill consumer contract v1 (M4) | **Proposal** (2026-12-06) | `docs/proposals/skill-consumer-contract-v1.md`; draft schema + golden vectors; `tests/test_skill_consumer_contract.py`; **no manifest or hash change** |
 | Contract hash and manifest | Complete | `interface_manifest.json` (`sha256:bbaf1edc…`, v0.8.0) |
 | Version-source reconciliation | Complete (2026-12-03) | `VERSION`, `pyproject.toml`, `interface_manifest.json` and CHANGELOG all at `0.8.0`; `scripts/check_repo_gate.sh` |
 | Contract CI | Complete; Jazzy/Ubuntu 24.04/Python 3.12 since 2026-12-05 (Humble image retired) | `.github/workflows/ci.yml` (`contract-ci`); `scripts/ros2_ci.sh` |
