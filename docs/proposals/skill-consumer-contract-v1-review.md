@@ -201,19 +201,20 @@ strongest fail-closed choice.
 
 ## 8. Review result and conditions
 
-| Axis | Verdict | Condition |
+| Axis | Verdict | Condition and disposition |
 |---|---|---|
-| Per-postcondition results | Satisfied | Consumer must check the resolved definition's required set; add an extra-postcondition vector |
-| Trusted observation freshness | Satisfied with condition | State that schema validation is insufficient; consumer recomputes age and rejects inconsistent stamps |
+| Per-postcondition results | Satisfied | Consumer checks the resolved definition's required set; **implemented** in `_consumer_check` and the `extra_postcondition` vector |
+| Trusted observation freshness | Satisfied | Schema validation is insufficient; consumer recomputes age and rejects inconsistent stamps; **normative text and tests added** |
 | Historical result scope | Satisfied | Record-hash/manifest verification is mandatory; no second historical status in v1 |
-| Version compatibility | Satisfied with condition | Add §8.1 exact-version/unknown-version rules; archived versions read-only |
-| Cross-repository evidence consistency | Satisfied with condition | Require `evidence.sha256` for hardware/verified postconditions; add a `run_id` mismatch vector |
+| Version compatibility | Satisfied | §8.1 exact-version/unknown-version rules added; archived versions read-only |
+| Cross-repository evidence consistency | Satisfied | `evidence.sha256` required for hardware results and hardware postcondition evidence; **schema and vectors updated**; `run_id_mismatch` vector added |
 
-**Recommendation to the interface owner:** accept v1 with the four conditions
-above. None requires a breaking schema change; three are normative text and one
-is an additional negative vector. If the owner prefers a smaller v1, accept the
-semantics and defer the stricter `evidence.sha256` rule to v1.1, but do not
-claim hardware evidence consistency without it.
+**Recommendation to the interface owner:** accept v1. The four conditions from
+the first review are now implemented in the draft schema, the consumer rules
+and the vectors. The `evidence.sha256` rule adds a required field for hardware
+evidence in the *draft*; it changes no released contract, because none exists.
+If the owner prefers a smaller v1, the rule can be deferred to v1.1, but then
+the contract must not claim hardware evidence consistency without it.
 
 **What acceptance would change.** The schema moves to
 `schemas/skill-consumer.v1.schema.json`, the manifest and contract hash are
