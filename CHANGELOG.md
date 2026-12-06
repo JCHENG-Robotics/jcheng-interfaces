@@ -8,6 +8,14 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Review dossier
+  `docs/proposals/skill-consumer-contract-v1-review.md` (2026-12-06) for the
+  skill consumer contract: per-postcondition results, trusted observation
+  freshness, historical result scope, version compatibility and cross-repository
+  evidence consistency, with five conditions for acceptance. The proposal gains
+  §8.1 exact-version compatibility rules and the corrected multi-version
+  catalog statement. Docs-only: no IDL, `schemas/` file, manifest, contract
+  hash, tag or consumer change.
 - Proposal `docs/proposals/skill-consumer-contract-v1.md` for the M4 skill
   consumer path, with a draft JSON Schema
   (`docs/proposals/skill-consumer-contract-v1.schema.json`), golden

@@ -133,9 +133,11 @@ Result
   The consumer must resolve `(id, version)` exactly. A missing version or an
   unknown version is a resolution error; there is no silent fallback.
 - A catalog must be able to hold more than one version of one skill ID. The
-  current `jcheng-skills` registry holds one version per ID; this is recorded
-  as a Generation-1 audit finding and is a prerequisite for the applications
-  version resolver.
+  Generation-1 `jcheng-skills` registry held one version per ID; this was
+  recorded as audit finding H-04. The SGC multi-version catalog in
+  `jcheng-skills` PR #5 now holds 10 active and 5 archived 0.1.0 versions and
+  resolves `(id, version)` exactly. The contract requires that resolution; a
+  consumer must not assume one version per ID or fall back to the highest.
 - `binding.id` is the binding document ID; `binding.content_hash` is the
   canonical hash of the binding document (the current binding has no version
   field). `profile_id`/`profile_version` identify the embodiment profile the
@@ -275,6 +277,24 @@ contract hash are regenerated, a tag is created, and consumers re-pin. The
 skills repository keeps its repo-local schemas as the implementation source
 until it adopts the accepted contract in a separate reviewed change.
 
+### 8.1 Version compatibility rules
+
+| Input | Rule | Failure |
+|---|---|---|
+| `schema_version` | Must equal `jcheng.skill-consumer.v1` | Reject: unsupported contract |
+| Contract minor | A newer minor is not accepted by a v1 consumer | Reject: contract too new |
+| `skill.id`/`skill.version` | Exact resolution in the catalog | Reject: unknown skill version |
+| Archived skill version | Read-only; never silently upgraded | Resolve only when requested exactly |
+| `binding.content_hash` | Must equal the resolved binding document hash | Reject: binding mismatch |
+| `provider.id`/`version`/`kind` | Must match the skill's declared provider | Reject: provider mismatch |
+| `execution_context.evidence_class` | Result class may not be stronger than the run | Reject: mixed evidence |
+| Replay `record_sha256` | Must match the manifest entry; replay of a replay rejected | Reject: replay integrity |
+
+A skill definition version change is a new exact version, never an in-place
+edit. The contract does not promise forward compatibility: a v1 consumer
+rejects an unknown contract minor instead of guessing. The review dossier
+(`skill-consumer-contract-v1-review.md`) records the evidence for these rules.
+
 ## 9. Golden vectors and tests
 
 The proposal includes:
@@ -325,9 +345,10 @@ skills repository continues to use its repo-local schemas for offline work only.
 
 ## Related
 
+- [Review dossier](skill-consumer-contract-v1-review.md)
 - [SkillIntent proposal](skill-intent-surface.md)
 - [Offline artifact contract v1](offline-artifact-contract-v1.md)
 - [Versioning policy](../VERSIONING.md)
 - [Compatibility](../COMPATIBILITY.md)
-- `jcheng-skills` PR #2 (Generation-1) and PR #3 (audit/fixes)
+- `jcheng-skills` PR #2 (Generation-1), PR #3 (audit/fixes), PR #5 (multi-version catalog)
 - `jcheng-applications` recipe/tree engine and `GatewayPort`
