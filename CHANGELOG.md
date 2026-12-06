@@ -6,6 +6,16 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- Proposal `docs/proposals/skill-consumer-contract-v1.md` for the M4 skill
+  consumer path, with a draft JSON Schema
+  (`docs/proposals/skill-consumer-contract-v1.schema.json`), golden
+  vectors (`tests/fixtures/skill_consumer_contract_v1.json`) and
+  `tests/test_skill_consumer_contract.py`. The proposal is additive: no IDL,
+  `schemas/` file, manifest, contract hash, tag or consumer changes. It does
+  not redefine `SkillIntent` or `MotionCommand`.
+
 ### Changed
 
 - Contract CI moved to Jazzy (2026-12-05): `contract-ci` builds and checks the

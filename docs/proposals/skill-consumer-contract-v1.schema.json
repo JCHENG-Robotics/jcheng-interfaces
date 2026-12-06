@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jcheng-robotics.github.io/jcheng-interfaces/proposals/skill-consumer-contract-v1.schema.json",
+  "title": "JCHENG skill consumer contract v1 (proposal)",
+  "description": "Draft cross-repository data contract for the M4 skill consumer path. Not an accepted contract; not a ROS IDL and not a motion authorization.",
+  "type": "object",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "short_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{2,127}$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "simulated", "source", "note"],
+      "properties": {
+        "class": {"enum": ["mock", "offline", "replay", "hardware"]},
+        "simulated": {"type": "boolean"},
+        "source": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "note": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"class": {"const": "mock"}}, "required": ["class"]},
+          "then": {"properties": {"simulated": {"const": true}}}
+        },
+        {
+          "if": {
+            "properties": {"class": {"enum": ["offline", "replay", "hardware"]}},
+            "required": ["class"]
+          },
+          "then": {"properties": {"simulated": {"const": false}}}
+        }
+      ]
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"$ref": "#/$defs/version"}
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "profile_id", "profile_version", "content_hash"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "profile_id": {"type": "string", "minLength": 1},
+        "profile_version": {"type": "string", "minLength": 1},
+        "content_hash": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "kind", "evidence_class"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"$ref": "#/$defs/version"},
+        "kind": {"enum": ["mock", "traditional", "replay", "learned", "hybrid"]},
+        "evidence_class": {"enum": ["mock", "offline", "replay", "hardware"]}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "source_stamp", "received_stamp", "generation", "valid"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1},
+        "source_stamp": {"type": "number", "minimum": 0},
+        "received_stamp": {"type": "number", "minimum": 0},
+        "generation": {"type": "integer", "minimum": 0},
+        "valid": {"const": true},
+        "age_ms": {"type": "integer", "minimum": 0},
+        "max_age_ms": {"type": "integer", "minimum": 1, "maximum": 60000}
+      }
+    },
+    "input_value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "unit", "value"],
+      "properties": {
+        "type": {"enum": ["pose", "pose_list", "scalar", "scalar_list", "boolean", "enum", "text"]},
+        "unit": {"enum": ["m", "rad", "m/s", "rad/s", "s", "kg", "N", "ratio", "count", "boolean", "enum", "text"]},
+        "frame": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "value": {}
+      }
+    },
+    "cancellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported", "requested"],
+      "properties": {
+        "supported": {"type": "boolean"},
+        "requested": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    },
+    "execution_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_id", "evidence_class"],
+      "properties": {
+        "run_id": {"$ref": "#/$defs/short_id"},
+        "evidence_class": {"enum": ["mock", "offline", "replay", "hardware"]},
+        "operator_authorization_ref": {"type": "string", "minLength": 1}
+      }
+    },
+    "failure": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "stage", "message"],
+          "properties": {
+            "code": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+            "stage": {"enum": ["validation", "precondition", "capability", "execution", "verification", "timeout", "cancel"]},
+            "message": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "postcondition_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "evidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "status": {"enum": ["verified", "not_verified", "unknown", "not_assessed", "simulated"]},
+        "evidence": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/evidence"}
+          ]
+        },
+        "note": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "verified"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "evidence": {
+                "oneOf": [
+                  {"$ref": "#/$defs/evidence"}
+                ],
+                "not": {"properties": {"class": {"const": "mock"}}}
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "simulated"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "evidence": {
+                "oneOf": [{"$ref": "#/$defs/evidence"}],
+                "properties": {"simulated": {"const": true}}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "record_sha256",
+        "dataset_id",
+        "source_repo",
+        "source_commit",
+        "source_path",
+        "recorded_status",
+        "recorded_execution",
+        "recorded_physical",
+        "recorded_failure",
+        "note"
+      ],
+      "properties": {
+        "record_id": {"type": "string", "minLength": 3},
+        "record_sha256": {"$ref": "#/$defs/sha256"},
+        "dataset_id": {"type": "string", "minLength": 1},
+        "source_repo": {"type": "string", "minLength": 1},
+        "source_commit": {"type": "string", "minLength": 7},
+        "source_path": {"type": "string", "minLength": 1},
+        "recorded_status": {"enum": ["succeeded", "failed", "unknown", "rejected", "cancelled", "simulated_success"]},
+        "recorded_execution": {"enum": ["not_attempted", "completed", "failed", "unknown"]},
+        "recorded_physical": {"enum": ["not_assessed", "verified", "not_verified", "unknown", "simulated"]},
+        "recorded_failure": {"$ref": "#/$defs/failure"},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "document_type",
+        "invocation_id",
+        "run_id",
+        "idempotency_key",
+        "skill",
+        "binding",
+        "provider",
+        "observation",
+        "inputs",
+        "timeout_ms",
+        "cancellation",
+        "execution_context"
+      ],
+      "properties": {
+        "schema_version": {"const": "jcheng.skill-consumer.v1"},
+        "document_type": {"const": "invocation"},
+        "invocation_id": {"$ref": "#/$defs/short_id"},
+        "run_id": {"$ref": "#/$defs/short_id"},
+        "idempotency_key": {"type": "string", "minLength": 8},
+        "skill": {"$ref": "#/$defs/skill"},
+        "binding": {"$ref": "#/$defs/binding"},
+        "provider": {"$ref": "#/$defs/provider"},
+        "observation": {"$ref": "#/$defs/observation"},
+        "inputs": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/input_value"}
+        },
+        "timeout_ms": {"type": "integer", "minimum": 1, "maximum": 600000},
+        "cancellation": {"$ref": "#/$defs/cancellation"},
+        "execution_context": {"$ref": "#/$defs/execution_context"},
+        "replay": {"$ref": "#/$defs/replay"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["replay"]},
+          "then": {
+            "properties": {
+              "execution_context": {
+                "properties": {"evidence_class": {"const": "replay"}}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "document_type",
+        "invocation_id",
+        "run_id",
+        "skill",
+        "binding",
+        "provider",
+        "claim_scope",
+        "status",
+        "execution",
+        "physical",
+        "postcondition_results",
+        "failure",
+        "outputs",
+        "evidence",
+        "auto_retry",
+        "manual_recovery_required",
+        "reason"
+      ],
+      "properties": {
+        "schema_version": {"const": "jcheng.skill-consumer.v1"},
+        "document_type": {"const": "result"},
+        "invocation_id": {"$ref": "#/$defs/short_id"},
+        "run_id": {"$ref": "#/$defs/short_id"},
+        "skill": {"$ref": "#/$defs/skill"},
+        "binding": {"$ref": "#/$defs/binding"},
+        "provider": {"$ref": "#/$defs/provider"},
+        "claim_scope": {"enum": ["measurement", "action", "historical"]},
+        "status": {"enum": ["succeeded", "failed", "unknown", "rejected", "cancelled", "simulated_success", "replayed"]},
+        "execution": {"enum": ["not_attempted", "completed", "failed", "unknown"]},
+        "physical": {"enum": ["not_assessed", "verified", "not_verified", "unknown", "simulated"]},
+        "postcondition_results": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/postcondition_result"}
+        },
+        "failure": {"$ref": "#/$defs/failure"},
+        "outputs": {"type": "object"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "auto_retry": {"const": false},
+        "manual_recovery_required": {"type": "boolean"},
+        "reason": {"type": "string", "minLength": 1},
+        "replay": {"$ref": "#/$defs/replay"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "succeeded"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "execution": {"const": "completed"},
+              "physical": {"const": "verified"},
+              "failure": {"const": null},
+              "claim_scope": {"enum": ["measurement", "action"]},
+              "evidence": {
+                "properties": {"class": {"enum": ["offline", "hardware"]}}
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "simulated_success"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "execution": {"const": "completed"},
+              "physical": {"const": "simulated"},
+              "failure": {"const": null},
+              "claim_scope": {"enum": ["measurement", "action"]},
+              "evidence": {
+                "properties": {"class": {"const": "mock"}, "simulated": {"const": true}}
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "replayed"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "claim_scope": {"const": "historical"},
+              "execution": {"const": "not_attempted"},
+              "failure": {"const": null},
+              "manual_recovery_required": {"const": false},
+              "evidence": {"properties": {"class": {"const": "replay"}}},
+              "replay": {"type": "object"}
+            },
+            "required": ["replay"]
+          }
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["failed", "rejected", "unknown", "cancelled"]}}, "required": ["status"]},
+          "then": {"properties": {"failure": {"type": "object"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "unknown"}}, "required": ["status"]},
+          "then": {"properties": {"manual_recovery_required": {"const": true}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "rejected"}}, "required": ["status"]},
+          "then": {
+            "properties": {
+              "execution": {"const": "not_attempted"},
+              "physical": {"const": "not_assessed"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"claim_scope": {"const": "historical"}}, "required": ["claim_scope"]},
+          "then": {"properties": {"status": {"const": "replayed"}}}
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/invocation"},
+    {"$ref": "#/$defs/result"}
+  ]
+}
