@@ -12,8 +12,8 @@ All notable changes to this project are documented here. Format based on
   `schemas/skill-consumer.v1.schema.json`, the manifest and contract hash are
   regenerated (`sha256:e2688e93…`), and the repository version is `0.9.0`.
   The contract is a data contract only; no IDL, DDS, transport, motion
-  authority or device fact changes. Tag and consumer migration follow the
-  acceptance PR merge.
+  authority or device fact changes. The annotated [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) tag points to
+  the accepted commit `0dc7f73`.
 - Owner decision package for the skill consumer contract
   (`docs/proposals/skill-consumer-contract-v1-decision-package.md`, 2026-12-06):
   recommendation, technical audit, skills v1 compatibility audit, migration,
