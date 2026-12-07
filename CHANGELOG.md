@@ -8,6 +8,12 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Skill consumer contract v1 **accepted** (2026-12-07): the schema moves to
+  `schemas/skill-consumer.v1.schema.json`, the manifest and contract hash are
+  regenerated (`sha256:e2688e93…`), and the repository version is `0.9.0`.
+  The contract is a data contract only; no IDL, DDS, transport, motion
+  authority or device fact changes. Tag and consumer migration follow the
+  acceptance PR merge.
 - Owner decision package for the skill consumer contract
   (`docs/proposals/skill-consumer-contract-v1-decision-package.md`, 2026-12-06):
   recommendation, technical audit, skills v1 compatibility audit, migration,

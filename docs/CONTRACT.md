@@ -60,3 +60,21 @@ merge `a142641`），状态为 **Accepted**，仅覆盖离线工件：
 
 接受条件与 golden vectors 见提案与
 [`../tests/fixtures/offline_artifact_contract_v1.json`](../tests/fixtures/offline_artifact_contract_v1.json)。
+
+## 5. Skill consumer contract v1（已接受，2026-12-07）
+
+Skill consumer contract v1（`jcheng.skill-consumer.v1`，contract version
+`1.0.0`）已由 Interface Owner 于 2026-12-07 接受，schema 位于
+`schemas/skill-consumer.v1.schema.json`，contract hash 为
+`sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f`，
+仓库版本 `0.9.0`（tag 在 acceptance PR 合并后创建）。
+
+覆盖范围：invocation/result 文档、observation reference、claim scope 与逐
+postcondition 结果、精确 skill/binding/provider 身份、run-level evidence
+consistency、replay provenance 与哈希。
+
+不覆盖：ROS IDL、DDS、传输、HTTP/WS、任务编排、运动授权、设备事实或安全认证。
+`ExecuteMotion`、lease、deadman、limits 与 stop latch 仍属于 `jcheng-system`。
+
+消费者迁移必须在 `v0.9.0` tag 之后单独 review；此前
+`jcheng-skills`/`jcheng-applications` 继续使用仓库内/隔离实现。

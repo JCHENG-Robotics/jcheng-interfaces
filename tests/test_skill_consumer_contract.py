@@ -14,7 +14,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "docs" / "proposals" / "skill-consumer-contract-v1.schema.json"
+SCHEMA = ROOT / "schemas" / "skill-consumer.v1.schema.json"
 FIXTURE = ROOT / "tests" / "fixtures" / "skill_consumer_contract_v1.json"
 
 ACTION_SKILLS = {
@@ -143,14 +143,14 @@ def test_schema_is_valid_draft_2020_12() -> None:
     schema = _schema()
     Draft202012Validator.check_schema(schema)
     assert schema["$schema"] == "https://json-schema.org/draft/2020-12/schema"
-    assert "skill-consumer-contract-v1" in schema["$id"]
+    assert "skill-consumer.v1" in schema["$id"]
 
 
 def test_contract_identity_and_vectors() -> None:
     payload = _load()
     assert payload["contract"] == "jcheng.skill-consumer.v1"
     assert payload["contract_version"] == "1.0.0"
-    assert payload["schema"] == "docs/proposals/skill-consumer-contract-v1.schema.json"
+    assert payload["schema"] == "schemas/skill-consumer.v1.schema.json"
     assert len(payload["valid"]) >= 6
     assert len(payload["invalid"]) >= 5
 
