@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://jcheng-robotics.github.io/jcheng-interfaces/proposals/skill-consumer-contract-v1.schema.json",
+  "$id": "https://jcheng-robotics.github.io/jcheng-interfaces/schemas/skill-consumer.v1.schema.json",
   "title": "JCHENG skill consumer contract v1 (proposal)",
   "description": "Draft cross-repository data contract for the M4 skill consumer path. Not an accepted contract; not a ROS IDL and not a motion authorization.",
   "type": "object",

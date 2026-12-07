@@ -4,8 +4,9 @@
 
 The canonical contract repository for JCHENG Robotics.
 
-> Status: **Experimental** — as of 2026-12-06, v0.8.0 is tagged (annotated
-> `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
+> Status: **Experimental** — as of 2026-12-07, the skill consumer contract v1
+> is accepted and the repository version is `0.9.0` (tag pending the acceptance
+> PR merge); v0.8.0 is tagged (annotated `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
 > contract audit is signed, the contract test suite passes in CI, and the
 > signed `v0.2.0` tag is GitHub-verified. The package `pyproject.toml` version
 > was reconciled from `0.2.0` to `0.8.0` on 2026-12-03 so every version source
@@ -20,7 +21,9 @@ The canonical contract repository for JCHENG Robotics.
 > one-tick joint setpoint, not a raw servo/register command, reusing the
 > `pose` profile) and the optional `ethernet_arm` `backend`
 > control-mode/impedance block. v0.8.0 adds the lease/safety generation and
-> classified stop kinds (R4 C1/C2). `v0.4.0` was superseded before tagging.
+> classified stop kinds (R4 C1/C2). v0.9.0 accepts the skill consumer
+> contract v1 (`schemas/skill-consumer.v1.schema.json`, contract hash
+> `sha256:e2688e93…`); it is a data contract, not a motion contract. `v0.4.0` was superseded before tagging.
 > Contract CI moved to Jazzy/Ubuntu 24.04 with Python 3.12 on 2026-12-05 and the
 > Humble image was retired; the contract hash is unchanged.
 > No runtime nodes, hardware access or vendor dependencies.

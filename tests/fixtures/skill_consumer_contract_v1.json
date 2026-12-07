@@ -828,7 +828,7 @@
       }
     }
   ],
-  "schema": "docs/proposals/skill-consumer-contract-v1.schema.json",
+  "schema": "schemas/skill-consumer.v1.schema.json",
   "valid": [
     {
       "document": {

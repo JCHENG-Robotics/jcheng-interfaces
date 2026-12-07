@@ -1,9 +1,10 @@
 # Proposal — Skill Consumer Contract v1 (M4)
 
-> Status: **Proposal only**, 2026-12-06. No IDL, schema under `schemas/`,
-> manifest, contract hash, tag or consumer is changed by this document. The
-> proposed JSON Schema and golden vectors live under `docs/proposals/` and
-> `tests/fixtures/` until the interface owner accepts or rejects them.
+> Status: **Accepted**, 2026-12-07, by the interface owner. The schema is now
+> `schemas/skill-consumer.v1.schema.json`; the manifest and contract hash are
+> regenerated (`sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f`),
+> and the repository version is `0.9.0`. No IDL, no runtime node and no motion
+> authority changed. Consumers migrate only after the v0.9.0 tag exists.
 
 ## 1. Problem
 
@@ -323,6 +324,22 @@ postcondition, a hardware evidence reference without a hash and a run-id
 mismatch.
 
 ## 10. Rollout and acceptance criteria
+
+### 10.1 Acceptance record
+
+| Field | Value |
+|---|---|
+| Decision | **Accepted** |
+| Date | 2026-12-07 |
+| Owner | JCHENG Robotics interface owner |
+| Contract | Skill consumer contract v1, `jcheng.skill-consumer.v1`, version `1.0.0` |
+| Schema | `schemas/skill-consumer.v1.schema.json` |
+| Manifest / contract hash | `sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f` |
+| Repository version | `0.9.0` (tag pending the acceptance PR merge) |
+| Scope | data contract only; no ROS IDL, DDS, transport, motion authority or device fact |
+| Conditions | the four review conditions are implemented in the draft and tests |
+
+
 
 1. The interface owner reviews the semantics, the schema and the negative
    vectors.
