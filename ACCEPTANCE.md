@@ -1,8 +1,8 @@
 # Acceptance report — jcheng-interfaces
 
-> **0.9.0 acceptance candidate (2026-12-07):** the skill consumer contract v1
+> **0.9.0 accepted and tagged (2026-12-07):** the skill consumer contract v1
 > is accepted by the interface owner; schema `schemas/skill-consumer.v1.schema.json`,
-> contract hash `sha256:e2688e93…`, repo version `0.9.0`, tag pending. This is a
+> contract hash `sha256:e2688e93…`, annotated [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) → `0dc7f73`, main CI passed. This is a
 > data contract only; no motion authority. The 0.8.0 gates below remain the
 > tagged-baseline record.
 >

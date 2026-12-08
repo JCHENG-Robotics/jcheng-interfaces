@@ -5,8 +5,7 @@
 The canonical contract repository for JCHENG Robotics.
 
 > Status: **Experimental** — as of 2026-12-07, the skill consumer contract v1
-> is accepted and the repository version is `0.9.0` (tag pending the acceptance
-> PR merge); v0.8.0 is tagged (annotated `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
+> is accepted and [v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) is annotated at `0dc7f73`; v0.8.0 is tagged (annotated `v0.8.0` → `a88d261`, 2026-12-02); `v0.7.0` is tagged at `63e21a0`. The
 > contract audit is signed, the contract test suite passes in CI, and the
 > signed `v0.2.0` tag is GitHub-verified. The package `pyproject.toml` version
 > was reconciled from `0.2.0` to `0.8.0` on 2026-12-03 so every version source
