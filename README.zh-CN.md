@@ -4,8 +4,8 @@
 
 JCHENG Robotics 的统一接口契约仓库。
 
-> 状态：**实验性** — 截至 2026-12-07，技能消费契约 v1 已获接受，[v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) 已打附注标签（`0dc7f73`）；v0.8.0 已打附注标签（`v0.8.0` →
-> `a88d261`，2026-12-02）；`v0.7.0` 打标签于 `63e21a0`。契约审计已签字；
+> 状态：**实验性** — 截至 2026-12-10，技能消费契约 v1 已获接受，[v0.9.0](https://github.com/JCHENG-Robotics/jcheng-interfaces/tree/v0.9.0) 已打附注标签（`0dc7f73`）；v0.8.0 已打附注标签（`v0.8.0` →
+> `a88d261`，2026-12-02）；`v0.7.0` 打标签于 `63e21a0`。截至 2026-12-10，`jcheng-system`、`jcheng-studio`、`jcheng-applications`、`jcheng-teleop` 和 `jcheng-skills` 均固定 `>=0.9,<0.10` 与 v0.9.0 哈希；`jcheng-learning` 保持 v0.5.0，`jcheng-mobile` 保持 v0.8.0，声明型仓库保持 v0.3.0。契约审计已签字；
 > 契约测试通过 CI；签名标签 `v0.2.0` 已通过 GitHub 验证。2026-12-03 将
 > `pyproject.toml` 的版本从 `0.2.0` 对齐到 `0.8.0`，`VERSION`、
 > `pyproject.toml`、`interface_manifest.json` 与 CHANGELOG 四个版本源现已一致，
@@ -87,11 +87,12 @@ v0.2 是 additive 停止确认发布：`StopResponse` 增加 `confirmation`
 租约失效，旧载荷在同一个 minor 版本内仍然有效。
 
 IDL 与 ROS 消息集在 v0.5.0 由 14 增至 15 msg；srv 与 action 自 v0.1 起未变
-（15 msg / 10 srv / 1 action）。当前契约哈希为 `sha256:bbaf1edc…`；v0.3.0 因
+（15 msg / 10 srv / 1 action）。当前契约哈希为 `sha256:e2688e93…`（v0.9.0）；v0.3.0 因
 IDL 与 schema 变化而改变哈希，v0.4.0 因 capability-manifest schema 纳入哈希
 而再次变化，v0.5.0 因 `SkillIntent.msg` 及其 schema 条目、v0.6.0 因
 robot-profile v2 schema、v0.7.0 因 IDL 注释/messages schema/backend schema、
-v0.8.0 因租约/安全消息、messages schema 与错误码注册表而变化。钉在旧哈希的
+v0.8.0 因租约/安全消息、messages schema 与错误码注册表、v0.9.0 因
+`skill-consumer.v1.schema.json` 纳入哈希而变化（v0.9.0 未改动 IDL）。钉在旧哈希的
 消费者必须重新钉住。TypeScript 绑定仍按 M2.3 计划。
 
 ## 4. 依赖
@@ -132,13 +133,13 @@ ros2 interface show jcheng_interfaces/msg/MotionCommand
 
 | 结论 | 状态 | 证据 |
 |---|---|---|
-| IDL/Schema/OpenAPI/错误码 parity | 已验证（L0–L1） | 30 项契约测试；`contract-ci` |
-| 契约哈希与清单一致 | 已验证（L0） | `interface_manifest.json`（`sha256:bbaf1edc…`）；`generate_manifest.py --check` |
+| IDL/Schema/OpenAPI/错误码 parity | 已验证（L0–L1） | 54 项契约测试；`contract-ci` |
+| 契约哈希与清单一致 | 已验证（L0） | `interface_manifest.json`（`sha256:e2688e93…`）；`generate_manifest.py --check` |
 | 无硬件原语/无运行时节点 | 已验证（L0） | `check_no_hardware.py`；仓库门禁 |
 | robot-profile v2 与离线产物契约 | 已验证（L0） | `tests/test_schemas.py`、`tests/test_offline_artifact_contract.py` |
 | `SERVO` 运动类型与 `ethernet_arm` backend 块 | 已验证（L0） | `msg/MotionCommand.msg`；`schemas/robot-profile.v2.schema.json`；`tests/test_schemas.py` |
 | 租约/安全代次与停止类型 | 已验证（L0） | `msg/ControlLease.msg`、`msg/SafetyState.msg`；`schemas/error-codes.v1.json`；`tests/test_schemas.py` |
-| 版本源一致于 0.8.0 | 已验证（L0） | `VERSION`、`pyproject.toml`、`interface_manifest.json`、`CHANGELOG.md`（2026-12-03 对齐；`scripts/check_repo_gate.sh`） |
+| 版本源一致于 0.9.0 | 已验证（L0） | `VERSION`、`pyproject.toml`、`interface_manifest.json`、`CHANGELOG.md`（`scripts/check_repo_gate.sh`；2026-12-10 本地运行） |
 | TypeScript 绑定 | 未提供 | 计划在 M2.3 |
 
 完整报告：[ACCEPTANCE.md](ACCEPTANCE.md)。

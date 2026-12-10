@@ -6,6 +6,14 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation sync through 2026-12-10: the roadmap, README pair and acceptance
+  report now record v0.9.0 as the current contract (annotated tag → `0dc7f73`,
+  `sha256:e2688e93…`) and the consumer pins as of 2026-12-10. No IDL, schema,
+  manifest, tag or contract hash changed; the repository gate, schema check and
+  54-test suite pass on the synced tree.
+
 ### Added
 
 - Skill consumer contract v1 **accepted** (2026-12-07): the schema moves to
