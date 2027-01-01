@@ -2,6 +2,7 @@ name: contract-ci
 
 on:
   push:
+    branches: [main]
   pull_request:
   merge_group:
   workflow_dispatch:
@@ -101,8 +102,7 @@ jobs:
       base-ref: "v0.2.0"
       run-tests: true
 
-  # Second adoption step: secret scan, Action pin check and the LICENSE hold
-  # from the organization security baseline.
+  # Secret scan and Action pin check from the organization security baseline.
   org-security:
     name: org-security
     uses: JCHENG-Robotics/.github/.github/workflows/reusable-security.yml@v1
