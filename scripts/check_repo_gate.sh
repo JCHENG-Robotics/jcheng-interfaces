@@ -14,9 +14,9 @@ hits="$(git grep --untracked -IlE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{
 
 step "one interface package, no runtime code"
 pkg=ros2_ws/src/jcheng_interfaces
-found="$(git ls-files 'package.xml' '*/package.xml')"
+found="$(git ls-files --cached --others --exclude-standard 'package.xml' '*/package.xml')"
 [[ "$found" == "$pkg/package.xml" ]] || fail "unexpected package.xml set: $found"
-found="$(git ls-files "$pkg/*.py" "$pkg/*.cpp" "$pkg/*.hpp" "$pkg/*.h" '*.launch.py')"
+found="$(git ls-files --cached --others --exclude-standard "$pkg/*.py" "$pkg/*.cpp" "$pkg/*.hpp" "$pkg/*.h" '*.launch.py')"
 [[ -z "$found" ]] || fail "runtime code or launch files: $found"
 
 step "no hardware primitives"
