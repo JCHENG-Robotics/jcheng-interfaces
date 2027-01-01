@@ -153,5 +153,5 @@ ros2 interface show jcheng_interfaces/msg/MotionCommand
 
 ## 9. 许可
 
-许可证审查进行中；本仓库没有 `LICENSE`，默认版权保留。
-详见 [LICENSE-REVIEW.md](LICENSE-REVIEW.md) 与 `.github` 仓库的完整清单。
+MIT，见 [LICENSE](LICENSE)。第三方依赖保留各自的许可证，清单见
+[LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
