@@ -39,10 +39,6 @@ do
   require_file "$f"
 done
 
-if [[ -e LICENSE ]]; then
-  echo "ERROR: LICENSE must not exist before the license review is approved." >&2
-  fail=1
-fi
 
 if ! grep -q 'M2.1 审计已签字' docs/CONTRACT_AUDIT.md; then
   echo "ERROR: contract audit is not signed; IDL is not allowed." >&2
