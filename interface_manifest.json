@@ -42,11 +42,13 @@
     "schemas/ws/jcheng-ws.v1.json": "705e86e5684f5a064894e840ffbae88523ffe365cc0bfa805573d24a54e640ba"
   },
   "notes": [
-    "contract_hash is authoritative for runtime handshake.",
+    "contract_hash covers all IDL and schemas (legacy v0.x handshake compatibility).",
+    "runtime_contract_hash covers only IDL and live wire/profile schemas (excludes offline-only schemas).",
     "ROS type hashes are not yet emitted by this manifest; deferred to a follow-up."
   ],
   "package": "jcheng_interfaces",
   "ros_type_hashes": {},
+  "runtime_contract_hash": "sha256:9be4a89efd1c0ea9198f7d4173de16f0d4c2f6d454ded5df91aebd63df69a031",
   "schema_version": 1,
   "version": "0.9.0"
 }

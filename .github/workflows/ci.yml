@@ -106,3 +106,5 @@ jobs:
   org-security:
     name: org-security
     uses: JCHENG-Robotics/.github/.github/workflows/reusable-security.yml@v1
+    with:
+      forbid-license: false

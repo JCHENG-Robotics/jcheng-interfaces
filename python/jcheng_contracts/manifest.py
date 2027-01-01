@@ -14,6 +14,19 @@ from typing import Any, Iterable
 IDL_SUFFIXES = (".msg", ".srv", ".action")
 SCHEMA_SUFFIXES = (".json", ".yaml", ".yml")
 MANIFEST_NAME = "interface_manifest.json"
+# Schemas consumed directly on the live gateway / wire boundary.
+# Offline-only schemas (skill-consumer, acceptance-report, evidence-record,
+# capability-manifest, lockfile) are excluded from runtime_contract_hash so
+# adding an offline schema no longer forces a runtime CONTRACT_HASH_MISMATCH.
+RUNTIME_SCHEMA_PREFIXES = (
+    "schemas/messages.v1.schema.json",
+    "schemas/error-codes.v1.json",
+    "schemas/error-code-mapping.v1.json",
+    "schemas/robot-profile.v",
+    "schemas/safety-profile.v",
+    "schemas/openapi/",
+    "schemas/ws/",
+)
 
 
 def contract_files(root: str | Path) -> list[Path]:
@@ -81,17 +94,38 @@ def file_sha256(path: str | Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def contract_hash(root: str | Path) -> str:
-    """SHA-256 over sorted (relative path, normalized content) pairs."""
+def runtime_contract_files(root: str | Path) -> list[Path]:
+    """Return IDL and live wire/profile schemas covered by runtime_contract_hash."""
     root = Path(root)
-    digest = hashlib.sha256()
+    result: list[Path] = []
     for path in contract_files(root):
+        rel = _relative(root, path)
+        if path.suffix in IDL_SUFFIXES or rel.startswith(RUNTIME_SCHEMA_PREFIXES):
+            result.append(path)
+    return result
+
+
+def _hash_paths(root: Path, paths: Iterable[Path]) -> str:
+    digest = hashlib.sha256()
+    for path in paths:
         rel = _relative(root, path)
         digest.update(rel.encode("utf-8"))
         digest.update(b"\0")
         digest.update(normalise(path, path.read_text(encoding="utf-8")).encode("utf-8"))
         digest.update(b"\0")
     return "sha256:" + digest.hexdigest()
+
+
+def contract_hash(root: str | Path) -> str:
+    """SHA-256 over sorted (relative path, normalized content) pairs."""
+    root = Path(root)
+    return _hash_paths(root, contract_files(root))
+
+
+def runtime_contract_hash(root: str | Path) -> str:
+    """SHA-256 over IDL and runtime wire/profile schemas only."""
+    root = Path(root)
+    return _hash_paths(root, runtime_contract_files(root))
 
 
 def build_manifest(root: str | Path) -> dict[str, Any]:
@@ -107,10 +141,12 @@ def build_manifest(root: str | Path) -> dict[str, Any]:
         "package": "jcheng_interfaces",
         "version": version,
         "contract_hash": contract_hash(root),
+        "runtime_contract_hash": runtime_contract_hash(root),
         "files": files,
         "ros_type_hashes": {},
         "notes": [
-            "contract_hash is authoritative for runtime handshake.",
+            "contract_hash covers all IDL and schemas (legacy v0.x handshake compatibility).",
+            "runtime_contract_hash covers only IDL and live wire/profile schemas (excludes offline-only schemas).",
             "ROS type hashes are not yet emitted by this manifest; deferred to a follow-up.",
         ],
     }
@@ -136,7 +172,7 @@ def check_manifest(root: str | Path, path: str | Path | None = None) -> list[str
     expected = json.loads(manifest_path.read_text(encoding="utf-8"))
     actual = build_manifest(root)
     differences: list[str] = []
-    for key in ("schema_version", "package", "version", "contract_hash"):
+    for key in ("schema_version", "package", "version", "contract_hash", "runtime_contract_hash"):
         if expected.get(key) != actual.get(key):
             differences.append(f"{key}: expected {expected.get(key)!r}, got {actual.get(key)!r}")
     expected_files = expected.get("files", {})
